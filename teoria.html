@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teoria - Riassunto schematico Corso Fiori</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #0b5d2a, #063d1a);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 12px 50px;
+    box-sizing: border-box;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 820px;
+    text-align: center;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 13px;
+    font-weight: bold;
+    transition: background 0.2s;
+  }
+
+  .nav a:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .nav a.active {
+    background: #f4d03f;
+    color: #1a1a1a;
+  }
+
+  h1 {
+    font-size: 26px;
+    margin: 8px 0 12px;
+  }
+
+  .indice {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .indice a {
+    color: white;
+    text-decoration: none;
+    padding: 7px 13px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .indice a:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.97);
+    color: #1a1a1a;
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    text-align: left;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    scroll-margin-top: 16px;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px solid #e0e8e1;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #0b5d2a;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-quiz {
+    display: inline-block;
+    text-decoration: none;
+    background: #f4d03f;
+    color: #1a1a1a;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .btn-quiz:hover {
+    background: #f7dc6f;
+  }
+
+  .btn-pdf {
+    display: inline-block;
+    text-decoration: none;
+    background: #eef4ef;
+    color: #0b5d2a;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid #c5dac9;
+  }
+
+  .btn-pdf:hover {
+    background: #dceadf;
+  }
+
+  h3 {
+    margin: 14px 0 6px;
+    font-size: 15px;
+    color: #0b5d2a;
+  }
+
+  ul {
+    margin: 6px 0 12px;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 5px;
+    line-height: 1.45;
+    font-size: 14px;
+  }
+
+  table.schema {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px;
+    font-size: 14px;
+  }
+
+  table.schema th {
+    background: #0b5d2a;
+    color: white;
+    padding: 7px 10px;
+    text-align: left;
+    font-size: 13px;
+  }
+
+  table.schema td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e5e5e5;
+    vertical-align: top;
+  }
+
+  table.schema tr:nth-child(even) td {
+    background: #f8faf8;
+  }
+
+  .rosso {
+    color: #c0392b;
+    font-weight: bold;
+  }
+
+  .bid {
+    font-weight: bold;
+    background: #eef4ef;
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 10px;
+    text-transform: uppercase;
+  }
+
+  .tag-forz { background: #fdebd0; color: #b9770e; }
+  .tag-conc { background: #d5f5e3; color: #196f3d; }
+  .tag-inv  { background: #d6eaf8; color: #1b4f72; }
+  .tag-lim  { background: #ebdef0; color: #6c3483; }
+
+  .nota {
+    background: #f4f8f4;
+    border-left: 4px solid #0b5d2a;
+    padding: 8px 12px;
+    font-size: 13px;
+    margin: 10px 0;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="nav">
+    <a href="index.html">Aperture</a>
+    <a href="sviluppi-nt.html">Sviluppi 1NT / 2NT</a>
+    <a href="risposte-colore.html">Risposte 1 a colore</a>
+    <a href="lezione10.html">2ª dich. Apertore</a>
+    <a href="lezione10-rispondente.html">2ª dich. Rispondente</a>
+    <a href="lezione11.html">Lez. 11: Intervento</a>
+    <a href="lezione12.html">Lez. 12: Dopo Intervento</a>
+    <a href="teoria.html" class="active">Teoria</a>
+  </nav>
+
+  <h1>Riassunto schematico della Teoria</h1>
+
+  <div class="indice">
+    <a href="#aperture">1. Aperture</a>
+    <a href="#sviluppi-nt">2. Sviluppi 1NT / 2NT (Lez. 8)</a>
+    <a href="#risposte-colore">3. Risposte 1 a colore (Lez. 9)</a>
+    <a href="#lezione10-apertore">4. 2ª dich. Apertore (Lez. 10)</a>
+    <a href="#lezione10-rispondente">5. 2ª dich. Rispondente (Lez. 10)</a>
+    <a href="#intervento">6. L'Intervento (Lez. 11)</a>
+    <a href="#dopo-intervento">7. Dopo Intervento (Lez. 12)</a>
+  </div>
+
+  <!-- 1. APERTURE -->
+  <section class="card" id="aperture">
+    <div class="card-header">
+      <h2>1. Le Aperture</h2>
+      <div class="card-actions">
+        <a class="btn-quiz" href="index.html">Vai al Quiz: Aperture →</a>
+      </div>
+    </div>
+    <p style="font-size:14px; margin-top:0;">Mani bilanciate ammesse per Senza Atout: <strong>4-3-3-3</strong>, <strong>4-4-3-2</strong>, <strong>5-3-3-2</strong> (almeno 2 carte in ogni seme).</p>
+    <table class="schema">
+      <thead>
+        <tr><th>Punti</th><th>Distribuzione / Requisiti</th><th>Apertura</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>15 – 17</strong></td><td>Bilanciata (prevale sull'apertura a colore)</td><td><span class="bid">1NT</span></td></tr>
+        <tr><td><strong>12 – 20</strong></td><td>5+ carte di ♠ (e ≥ altri semi)</td><td><span class="bid">1♠</span></td></tr>
+        <tr><td><strong>12 – 20</strong></td><td>5+ carte di <span class="rosso">♥</span> (senza ♠ più lunghe)</td><td><span class="bid">1<span class="rosso">♥</span></span></td></tr>
+        <tr><td><strong>12 – 20</strong></td><td>4+ carte di <span class="rosso">♦</span> (senza nobili 5°, ♦ ≥ ♣)</td><td><span class="bid">1<span class="rosso">♦</span></span></td></tr>
+        <tr><td><strong>12 – 20</strong></td><td>Altrimenti (senza nobili 5° e senza 4+<span class="rosso">♦</span> più lunghe di ♣)</td><td><span class="bid">1♣</span></td></tr>
+        <tr><td><strong>21 – 23</strong></td><td>Bilanciata</td><td><span class="bid">2NT</span></td></tr>
+        <tr><td><strong>24+</strong></td><td>Bilanciata</td><td><span class="bid">2♣</span></td></tr>
+        <tr><td><strong>21+</strong></td><td>Sbilanciata (stessa priorità ♠ / <span class="rosso">♥</span> / <span class="rosso">♦</span> / ♣)</td><td><span class="bid">2♠ / 2<span class="rosso">♥</span> / 2<span class="rosso">♦</span> / 2♣</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 2. LEZIONE 8: SVILUPPI 1NT E 2NT -->
+  <section class="card" id="sviluppi-nt">
+    <div class="card-header">
+      <h2>2. Sviluppi di 1NT e 2NT (Lezione 8)</h2>
+      <div class="card-actions">
+        <a class="btn-pdf" href="lezioni/lezione8.pdf" target="_blank">PDF Lezione 8</a>
+        <a class="btn-quiz" href="sviluppi-nt.html">Vai al Quiz: 1NT / 2NT →</a>
+      </div>
+    </div>
+
+    <h3>Risposte su 1NT (15–17 bilanciati) — Sistema base senza transfer</h3>
+    <table class="schema">
+      <thead>
+        <tr><th>Punti Rispondente</th><th>Carte / Distribuzione</th><th>Risposta</th><th>Valore</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>0 – 7</strong></td><td>5+ carte di <span class="rosso">♥</span> o ♠ (o 6+ <span class="rosso">♦</span>)</td><td><span class="bid">2<span class="rosso">♥</span> / 2♠ / 2<span class="rosso">♦</span></span></td><td><span class="tag tag-conc">Conclusiva</span></td></tr>
+        <tr><td><strong>0 – 7</strong></td><td>Senza colore lungo giocabile a livello 2</td><td><span class="bid">Passo</span></td><td><span class="tag tag-conc">Conclusiva</span></td></tr>
+        <tr><td><strong>8 – 9</strong></td><td>6+ carte di <span class="rosso">♥</span> o ♠</td><td><span class="bid">3<span class="rosso">♥</span> / 3♠</span></td><td><span class="tag tag-inv">Invitante</span> (15 Passo; 17 manche; con 16 si può accettare o rifiutare)</td></tr>
+        <tr><td><strong>8 – 9</strong></td><td>4 o 5 carte in un nobile (<span class="rosso">♥</span> / ♠)</td><td><span class="bid">2♣</span></td><td><span class="tag tag-forz">Stayman</span></td></tr>
+        <tr><td><strong>8 – 9</strong></td><td>Senza quarte o quinte nobili</td><td><span class="bid">2NT</span></td><td><span class="tag tag-inv">Invitante</span> (15 Passo; 17 3NT; con 16 si può accettare o rifiutare)</td></tr>
+        <tr><td><strong>10 – 15</strong></td><td>6+ carte di <span class="rosso">♥</span> o ♠</td><td><span class="bid">4<span class="rosso">♥</span> / 4♠</span></td><td><span class="tag tag-conc">Manche</span></td></tr>
+        <tr><td><strong>10 – 15</strong></td><td>4 o 5 carte in un nobile (<span class="rosso">♥</span> / ♠)</td><td><span class="bid">2♣</span></td><td><span class="tag tag-forz">Stayman</span></td></tr>
+        <tr><td><strong>10 – 15</strong></td><td>Senza quarte o quinte nobili</td><td><span class="bid">3NT</span></td><td><span class="tag tag-conc">Manche</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Risposte dell'Apertore alla Stayman (<span class="bid">1NT – 2♣</span> e <span class="bid">2NT – 3♣</span>)</h3>
+    <ul>
+      <li><span class="bid">2<span class="rosso">♦</span> / 3<span class="rosso">♦</span></span>: nessuna quarta nobile (né 4<span class="rosso">♥</span> né 4♠).</li>
+      <li><span class="bid">2<span class="rosso">♥</span> / 3<span class="rosso">♥</span></span>: 4 carte di <span class="rosso">♥</span> (e meno di 4 carte di ♠).</li>
+      <li><span class="bid">2♠ / 3♠</span>: 4 carte di ♠ (e meno di 4 carte di <span class="rosso">♥</span>).</li>
+      <li><span class="bid">2NT / 3NT</span>: <strong>entrambe</strong> le quarte nobili (4<span class="rosso">♥</span> e 4♠).</li>
+    </ul>
+    <div class="nota">
+      <strong>Dopo la risposta alla Stayman su 1NT:</strong>
+      <br>• <strong>Fit 4–4 trovato:</strong> con 8–9 punti si invita (<span class="bid">3<span class="rosso">♥</span>/3♠</span>); con 10+ si chiude a manche (<span class="bid">4<span class="rosso">♥</span>/4♠</span>).
+      <br>• <strong>Fit 4–4 non trovato ma il Rispondente ha 5 carte nobili:</strong> dichiara la sua quinta (es. <span class="bid">2♠</span> o <span class="bid">2<span class="rosso">♥</span></span>) per cercare il fit 5–3. L'apertore appoggia con 3 carte, altrimenti ripiega a <span class="bid">2NT</span>.
+      <br>• <strong>Nessun fit:</strong> <span class="bid">2NT</span> (8–9) o <span class="bid">3NT</span> (10–15).
+    </div>
+
+    <h3>Risposte su 2NT (21–23 bilanciati)</h3>
+    <ul>
+      <li><strong>0 – 3 punti</strong>: <span class="bid">Passo</span>.</li>
+      <li><strong>4 – 11 punti</strong>: <span class="bid">4<span class="rosso">♥</span>/4♠</span> con 6+ carte; <span class="bid">3♣</span> Stayman con almeno una quarta nobile; <span class="bid">3<span class="rosso">♦</span>/3<span class="rosso">♥</span>/3♠</span> con 5+ carte (forzanti: l'apertore appoggia a 4 con 3 carte, altrimenti riporta a <span class="bid">3NT</span>); <span class="bid">3NT</span> senza quarte o quinte nobili.</li>
+    </ul>
+  </section>
+
+  <!-- 3. LEZIONE 9: RISPOSTE 1 A COLORE -->
+  <section class="card" id="risposte-colore">
+    <div class="card-header">
+      <h2>3. Risposte alle aperture di 1 a colore (Lezione 9)</h2>
+      <div class="card-actions">
+        <a class="btn-pdf" href="lezioni/lezione9.pdf" target="_blank">PDF Lezione 9</a>
+        <a class="btn-quiz" href="risposte-colore.html">Vai al Quiz: Risposte 1 a colore →</a>
+      </div>
+    </div>
+
+    <h3>Mani con il fit quando il compagno apre di 1 nel nobile (<span class="bid">1<span class="rosso">♥</span></span> o <span class="bid">1♠</span>)</h3>
+    <table class="schema">
+      <thead>
+        <tr><th>Punti</th><th>Requisiti</th><th>Risposta</th><th>Significato</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>5 – 9</strong></td><td>Fit di almeno 3 carte</td><td><span class="bid">2<span class="rosso">♥</span> / 2♠</span></td><td><span class="tag tag-lim">Limitativo</span></td></tr>
+        <tr><td><strong>10 – 11</strong></td><td>Fit di almeno 3 carte</td><td><span class="bid">3<span class="rosso">♥</span> / 3♠</span></td><td><span class="tag tag-inv">Invitante</span></td></tr>
+        <tr><td><strong>5 – 11</strong> (rival. 12+)</td><td>Fit 4°+, mano <strong>non 4333</strong></td><td><span class="bid">4<span class="rosso">♥</span> / 4♠</span></td><td><strong>Legge di Rivalutazione</strong>: punti + (atout − colore più corto) ≥ 12</td></tr>
+        <tr><td><strong>12+</strong></td><td>Fit di almeno 3 carte</td><td><strong>Colore nuovo</strong> (non appoggio!)</td><td><span class="tag tag-forz">Forzante</span>: si dichiara prima un altro colore (a liv. 1 o liv. 2), mai appoggio immediato</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Tutte le altre risposte (senza fit nobile, o su apertura minore)</h3>
+    <table class="schema">
+      <thead>
+        <tr><th>Punti</th><th>Situazione</th><th>Risposta</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>0 – 4</strong></td><td>Qualsiasi mano</td><td><span class="bid">Passo</span></td><td>Manche irraggiungibile</td></tr>
+        <tr><td><strong>5 – 9</strong></td><td>Su <span class="bid">1<span class="rosso">♦</span></span> con 4+<span class="rosso">♦</span> (senza nobili 4°)</td><td><span class="bid">2<span class="rosso">♦</span></span></td><td><span class="tag tag-lim">Limitativo</span></td></tr>
+        <tr><td><strong>10 – 11</strong></td><td>Fit minore (4+ <span class="rosso">♦</span>, 6+ ♣)</td><td><span class="bid">3<span class="rosso">♦</span> / 3♣</span></td><td><span class="tag tag-inv">Invitante</span></td></tr>
+        <tr><td><strong>10 – 11</strong></td><td>Senza fit, <strong>sesta</strong> non dichiarabile a liv. 1</td><td><span class="bid">3<span class="rosso">♥</span> / 3<span class="rosso">♦</span> / 3♣</span></td><td>Es. <span class="bid">1♠–3<span class="rosso">♦</span></span>, <span class="bid">1♠–3<span class="rosso">♥</span></span> (su <span class="bid">1♣</span> resta <span class="bid">1<span class="rosso">♥</span></span>)</td></tr>
+        <tr><td><strong>5+</strong> (anche 12+)</td><td>Colore nuovo 4°+ dichiarabile a livello 1</td><td><span class="bid">1<span class="rosso">♦</span> / 1<span class="rosso">♥</span> / 1♠</span></td><td><span class="tag tag-forz">Forzante</span> (precedenza ai nobili sul fit minore)</td></tr>
+        <tr><td><strong>5 – 10</strong></td><td>Senza fit e senza colori a livello 1</td><td><span class="bid">1NT</span></td><td><span class="tag tag-lim">Non forzante</span></td></tr>
+        <tr><td><strong>11</strong></td><td>Senza fit, senza seste e senza colori a liv. 1</td><td><span class="bid">2NT</span></td><td><span class="tag tag-inv">Invitante a 3NT</span></td></tr>
+        <tr><td><strong>12+</strong></td><td>Su <span class="bid">1♣/1<span class="rosso">♦</span></span> con 5+♣ e nobile 4°</td><td><span class="bid">2♣</span></td><td><span class="tag tag-forz">FM</span> Si dichiara prima 2♣</td></tr>
+        <tr><td><strong>12+</strong></td><td>Su <span class="bid">1<span class="rosso">♥</span></span> con 4♠ e 5+ in un minore</td><td><span class="bid">2♣ / 2<span class="rosso">♦</span></span></td><td><span class="tag tag-forz">FM</span> Si dichiara prima il minore</td></tr>
+        <tr><td><strong>12+</strong></td><td>Senza colori a liv. 1 (anche bilanciata senza fit)</td><td><span class="bid">2♣ / 2<span class="rosso">♦</span> / 2<span class="rosso">♥</span></span></td><td><span class="tag tag-forz">FM</span> <span class="bid">2<span class="rosso">♦</span></span> su nobile e <span class="bid">1♠–2<span class="rosso">♥</span></span> sempre <strong>quinti</strong>, altrimenti <span class="bid">2♣</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="nota">
+      <strong>Scelta tra più colori nuovi:</strong>
+      • Due colori <strong>lunghi (5+)</strong>: inizia dal <strong>più alto di rango</strong>.
+      • Un colore <strong>lungo (5+) e uno quarto (4)</strong>: inizia dal <strong>lungo</strong>.
+      • Due colori <strong>quarti (4-4)</strong>: inizia dal <strong>più economico</strong>.
+    </div>
+  </section>
+
+  <!-- 4. LEZIONE 10: 2A DICHIARAZIONE APERTORE -->
+  <section class="card" id="lezione10-apertore">
+    <div class="card-header">
+      <h2>4. 2ª dichiarazione dell'Apertore dopo 1 su 1 (Lezione 10)</h2>
+      <div class="card-actions">
+        <a class="btn-pdf" href="lezioni/lezione10.pdf" target="_blank">PDF Lezione 10</a>
+        <a class="btn-quiz" href="lezione10.html">Vai al Quiz: 2ª dich. Apertore →</a>
+      </div>
+    </div>
+
+    <p style="font-size:14px; margin-top:0;">
+      <strong>Mano di Diritto:</strong> 12 – 15 punti &nbsp;|&nbsp;
+      <strong>Mano di Rovescio:</strong> 16 – 20 punti
+    </p>
+
+    <table class="schema">
+      <thead>
+        <tr><th>Mano dell'Apertore</th><th>Livello di Guardia (LDG)</th><th>Come ridichiara dopo 1 su 1</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Fit 4° nel nobile</strong></td>
+          <td>—</td>
+          <td>Precedenza assoluta! <strong>12–15:</strong> <span class="bid">2<span class="rosso">♥</span>/2♠</span> &nbsp;|&nbsp; <strong>16–18:</strong> <span class="bid">3<span class="rosso">♥</span>/3♠</span> &nbsp;|&nbsp; <strong>19–20:</strong> <span class="bid">4<span class="rosso">♥</span>/4♠</span></td>
+        </tr>
+        <tr>
+          <td><strong>Diritto bilanciata (12–14)</strong></td>
+          <td><span class="bid">1NT</span></td>
+          <td>Dichiara un 4° colore solo se resta <strong>sotto 1NT</strong>; altrimenti dichiara <span class="bid">1NT</span></td>
+        </tr>
+        <tr>
+          <td><strong>Rovescio bilanciata (18–20)</strong></td>
+          <td>Supera LDG</td>
+          <td>Salta sempre a <span class="bid">2NT</span></td>
+        </tr>
+        <tr>
+          <td><strong>Diritto sbilanciata (12–15)</strong></td>
+          <td><strong>2 nel colore d'apertura</strong></td>
+          <td>Dichiara un altro colore (4+) solo se resta <strong>sotto il LDG</strong>; altrimenti ripete il proprio colore a livello 2</td>
+        </tr>
+        <tr>
+          <td><strong>Rovescio sbilanciata (16–20)</strong></td>
+          <td>Supera sempre il LDG</td>
+          <td>Descrive il 2° colore superando il LDG (a salto se sarebbe sotto); con monocolore salta a livello 3</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 5. LEZIONE 10: 2A DICHIARAZIONE RISPONDENTE -->
+  <section class="card" id="lezione10-rispondente">
+    <div class="card-header">
+      <h2>5. 2ª dichiarazione del Rispondente dopo Diritto (Lezione 10)</h2>
+      <div class="card-actions">
+        <a class="btn-pdf" href="lezioni/lezione10.pdf" target="_blank">PDF Lezione 10</a>
+        <a class="btn-quiz" href="lezione10-rispondente.html">Vai al Quiz: 2ª dich. Rispondente →</a>
+      </div>
+    </div>
+
+    <p style="font-size:14px; margin-top:0;">Dopo che l'Apertore ha mostrato mano di <strong>Diritto (12–15)</strong>:</p>
+
+    <table class="schema">
+      <thead>
+        <tr><th>Fascia Rispondente</th><th>Obiettivo</th><th>Dichiarazioni tipiche</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>5 – 9 punti</strong></td>
+          <td><span class="tag tag-lim">Scoraggiante</span><br>Manche esclusa</td>
+          <td><span class="bid">Passo</span> (su appoggio o <span class="bid">1NT</span>), <span class="bid">1NT</span>, appoggio/preferenza al minimo (<span class="bid">2<span class="rosso">♥</span>/2♠</span>), oppure ripetizione al minimo della propria 6ª (<span class="bid">2♠</span>).</td>
+        </tr>
+        <tr>
+          <td><strong>10 – 11 punti</strong></td>
+          <td><span class="tag tag-inv">Invitante</span><br>Manche se 14–15</td>
+          <td><span class="bid">2NT</span> senza fit, appoggio a salto a livello 3 (<span class="bid">3<span class="rosso">♥</span>/3♠</span>), oppure ripetizione a salto della propria 6ª.</td>
+        </tr>
+        <tr>
+          <td><strong>12 – 15 punti</strong></td>
+          <td><span class="tag tag-forz">Forzante / Manche</span><br>24+ in linea</td>
+          <td>
+            • Con fit trovato: <span class="bid">4<span class="rosso">♥</span> / 4♠</span> diretto.
+            <br>• Senza fit ma con <strong>5 carte nel nobile risposto</strong>: <strong>colore nuovo forzante</strong> ("pungolo") per cercare fit 3° nel proprio nobile (colore maggiore chiede di sé; minore chiede descrizione generica).
+            <br>• Nessun fit possibile: <span class="bid">3NT</span> diretto.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6. LEZIONE 11: L'INTERVENTO -->
+  <section class="card" id="intervento">
+    <div class="card-header">
+      <h2>6. L'Intervento (Lezione 11)</h2>
+      <div class="card-actions">
+        <a class="btn-pdf" href="lezioni/lezione11.pdf" target="_blank">PDF Lezione 11</a>
+        <a class="btn-quiz" href="lezione11.html">Vai al Quiz: Intervento →</a>
+      </div>
+    </div>
+
+    <table class="schema">
+      <thead>
+        <tr><th>Tipo di intervento</th><th>Requisiti</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="bid">Contro (X)</span> (12–16)</td>
+          <td><strong>12–16 punti</strong> con giocabilità dei nobili non dichiarati (ammesso anche con <strong>3 carte</strong>, es. almeno 3+3 nei nobili su minore o 3+ nell'altro nobile su 1<span class="rosso">♥</span>/1♠) e tolleranza dei minori</td>
+          <td>Chiede al compagno di scegliere un colore. Il compagno può dire <span class="bid">Passo</span> <strong>solo se ha almeno 6 carte nel colore dell'apertore</strong>; altrimenti sceglie sempre (anche con 0 punti al minimo; 8–10 + 5ª salta; 12+ chiude a manche).</td>
+        </tr>
+        <tr>
+          <td><span class="bid">Contro (X)</span> (17+)</td>
+          <td><strong>17+ punti</strong> qualsiasi distribuzione</td>
+          <td>La mano verrà descritta al <strong>secondo giro</strong>: dichiarare un colore nuovo o i Senza Atout dopo aver contrato mostra appunto <strong>17+ punti</strong>.</td>
+        </tr>
+        <tr>
+          <td><span class="bid">1NT</span></td>
+          <td><strong>15–17 punti</strong>, mano bilanciata e <strong>fermo</strong> nel seme dell'Apertore</td>
+          <td>Si sviluppa esattamente come l'apertura di 1NT (Stayman <span class="bid">2♣</span>).</td>
+        </tr>
+        <tr>
+          <td><span class="bid">Colore 1 su 1</span></td>
+          <td><strong>8–16 punti</strong>, 5 carte con almeno 1 Onore maggiore (A/K/Q) oppure 6 qualsiasi</td>
+          <td>Se 7–8 punti, concentrati nel colore.</td>
+        </tr>
+        <tr>
+          <td><span class="bid">Colore 2 su 1</span></td>
+          <td><strong>10–16 punti</strong>, 6 carte con almeno 1 Onore maggiore (oppure 5<span class="rosso">♥</span> su 1♠ con Onore e <strong>13+ punti</strong>)</td>
+          <td>Il compagno con 9+ punti non deve passare.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. LEZIONE 12: SVILUPPI DOPO INTERVENTO AVVERSARIO -->
+  <section class="card" id="dopo-intervento">
+    <div class="card-header">
+      <h2>7. Sviluppi dopo intervento avversario (Lezione 12)</h2>
+      <div class="card-actions">
+        <a class="btn-pdf" href="lezioni/lezione12.pdf" target="_blank">PDF Lezione 12</a>
+        <a class="btn-quiz" href="lezione12.html">Vai al Quiz: Dopo Intervento →</a>
+      </div>
+    </div>
+
+    <h3>Su intervento di Contro (<span class="bid">1x – Contro – ?</span>)</h3>
+    <ul>
+      <li><span class="bid">Surcontro (XX)</span>: <strong>11+ punti</strong> con qualunque tipo di mano (unica dichiarazione forte).</li>
+      <li><span class="bid">Appoggi</span>: stesso valore di sempre (5–9 / 10 / 4+ con rivalutazione), ma sempre con <strong>meno di 11 punti</strong>.</li>
+      <li><span class="bid">Colore nuovo</span>: <strong>non forzante</strong>, almeno 5–6 buone carte, meno di 11 punti.</li>
+      <li><span class="bid">1NT</span>: 7–10 punti, contenti di giocarlo (fermi nei colori impliciti).</li>
+      <li><span class="bid">Passo</span>: mani nulle o prive dei requisiti (non serve tenere aperto!).</li>
+    </ul>
+
+    <h3>Su intervento a Colore (<span class="bid">1x – 1♠ / 2♣ – ?</span>)</h3>
+    <ul>
+      <li><span class="bid">Contro (X)</span>: <strong>8+ punti (illimitato)</strong>, mostra "licita impedita" e cerca fit 4–4 nei colori rimanenti chiedendo all'Apertore di dichiarare.</li>
+      <li><span class="bid">Colore nuovo</span>: <strong>forzante</strong>, almeno <strong>5°</strong> (7/8+ a livello 1, 11+ a livello 2).</li>
+      <li><span class="bid">Appoggi</span>: restano invariati (compresa Legge di Rivalutazione).</li>
+      <li><span class="bid">1NT / 2NT / 3NT</span>: promettono sempre il <strong>fermo</strong> nel seme avversario (<span class="bid">1NT</span>: 7–10; <span class="bid">2NT</span>: 11–12; <span class="bid">3NT</span>: 13–14+).</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

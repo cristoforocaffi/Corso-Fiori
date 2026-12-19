@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lezione 10 - L'apertore descrive</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #0b5d2a, #063d1a);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 12px 40px;
+    box-sizing: border-box;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+  }
+
+  .nav a:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .nav a.active {
+    background: #f4d03f;
+    color: #1a1a1a;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin: 8px 0 14px;
+  }
+
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .tabs button {
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tabs button:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .tabs button.attiva {
+    background: #f4d03f;
+    color: #1a1a1a;
+    border-color: #f4d03f;
+  }
+
+  .step-banner {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0b5d2a;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .tavolo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .box-mano {
+    background: white;
+    color: black;
+    padding: 16px 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.45);
+    min-width: 215px;
+  }
+
+  .box-mano h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #0b5d2a;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 6px;
+  }
+
+  .punti-badge {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #555;
+    font-weight: bold;
+  }
+
+  .mano {
+    margin: 0 auto;
+    font-size: 19px;
+    border-collapse: collapse;
+  }
+
+  .mano td {
+    padding: 3px 6px;
+  }
+
+  .seme {
+    width: 26px;
+    text-align: right;
+    font-weight: bold;
+  }
+
+  .rosso {
+    color: #c0392b;
+  }
+
+  .carte {
+    text-align: left;
+    font-family: monospace;
+    letter-spacing: 1px;
+  }
+
+  .box-asta {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1a1a1a;
+    padding: 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.45);
+    min-width: 215px;
+  }
+
+  .box-asta h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #0b5d2a;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 6px;
+  }
+
+  .tabella-asta {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+
+  .tabella-asta th {
+    padding: 4px 10px;
+    border-bottom: 2px solid #ccc;
+    font-size: 13px;
+    color: #555;
+  }
+
+  .tabella-asta td {
+    padding: 5px 10px;
+    font-weight: bold;
+  }
+
+  .licita-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #eef4ef;
+  }
+
+  .licita-turno {
+    color: #0b5d2a;
+    font-style: italic;
+    font-weight: normal;
+  }
+
+  .bottoni-licita {
+    background: rgba(0, 0, 0, 0.22);
+    padding: 14px;
+    border-radius: 12px;
+    margin: 10px auto 14px;
+  }
+
+  .riga-licita {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .riga-licita:last-child {
+    margin-bottom: 0;
+  }
+
+  .btn-bid {
+    padding: 10px 13px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #1a1a1a;
+    cursor: pointer;
+    min-width: 54px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .btn-bid:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #f9f9f9;
+  }
+
+  .btn-bid:disabled {
+    opacity: 0.32;
+    cursor: not-allowed;
+  }
+
+  #risultato {
+    min-height: 44px;
+    margin: 12px 0;
+  }
+
+  .spiegazione {
+    background: rgba(255, 255, 255, 0.96);
+    color: #1a1a1a;
+    border-left: 6px solid #2ecc71;
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: left;
+    margin: 10px auto;
+    max-width: 560px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  }
+
+  .spiegazione.errore {
+    border-left-color: #e74c3c;
+  }
+
+  .spiegazione.fine {
+    border-left-color: #f4d03f;
+  }
+
+  .feedback-img {
+    margin-top: 10px;
+    width: 120px;
+    border-radius: 10px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .btn-nuova {
+    margin-top: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background: #f4d03f;
+    color: #1a1a1a;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  }
+
+  .btn-nuova:hover {
+    background: #f7dc6f;
+  }
+
+  .placeholder-box {
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px dashed rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    padding: 36px 20px;
+    margin-top: 20px;
+    font-size: 17px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="nav">
+    <a href="index.html">Aperture</a>
+    <a href="sviluppi-nt.html">Sviluppi 1NT / 2NT</a>
+    <a href="risposte-colore.html">Risposte 1 a colore</a>
+    <a href="lezione10.html" class="active">2ª dich. Apertore</a>
+    <a href="lezione10-rispondente.html">2ª dich. Rispondente</a>
+    <a href="lezione11.html">Lez. 11: Intervento</a>
+    <a href="lezione12.html">Lez. 12: Dopo Intervento</a>
+    <a href="teoria.html">Teoria</a>
+  </nav>
+
+  <h1>Lezione 10: 2ª dichiarazione dell'Apertore</h1>
+  <div style="margin-bottom:14px;"><a href="teoria.html#lezione10-apertore" style="display:inline-block;text-decoration:none;background:rgba(255,255,255,0.16);color:white;border:1px solid rgba(255,255,255,0.35);padding:6px 14px;border-radius:8px;font-size:13px;font-weight:bold;">📖 Riassunto Teoria: Lezione 10 (Apertore)</a></div>
+
+  <!-- TAB 1: Seconda dichiarazione dell'Apertore -->
+  <div id="tab-apertore">
+    <div class="step-banner" id="step-banner">Passo 1: Scegli la tua apertura</div>
+
+    <div class="tavolo">
+      <div class="box-mano">
+        <h3>La tua mano (Apertore)</h3>
+        <div id="tua-mano"></div>
+      </div>
+
+      <div class="box-asta">
+        <h3>Dichiarazione</h3>
+        <div id="asta"></div>
+      </div>
+
+      <div class="box-mano" id="box-compagno" style="display:none;">
+        <h3>Mano del Compagno (Rispondente)</h3>
+        <div id="mano-compagno"></div>
+      </div>
+    </div>
+
+    <div class="bottoni-licita" id="pulsantiera">
+      <div class="riga-licita">
+        <button class="btn-bid" data-bid="1C" onclick="scegliLicita('1C')">1♣</button>
+        <button class="btn-bid" data-bid="1D" onclick="scegliLicita('1D')">1<span class="rosso">♦</span></button>
+        <button class="btn-bid" data-bid="1H" onclick="scegliLicita('1H')">1<span class="rosso">♥</span></button>
+        <button class="btn-bid" data-bid="1S" onclick="scegliLicita('1S')">1♠</button>
+        <button class="btn-bid" data-bid="1NT" onclick="scegliLicita('1NT')">1NT</button>
+      </div>
+      <div class="riga-licita">
+        <button class="btn-bid" data-bid="2C" onclick="scegliLicita('2C')">2♣</button>
+        <button class="btn-bid" data-bid="2D" onclick="scegliLicita('2D')">2<span class="rosso">♦</span></button>
+        <button class="btn-bid" data-bid="2H" onclick="scegliLicita('2H')">2<span class="rosso">♥</span></button>
+        <button class="btn-bid" data-bid="2S" onclick="scegliLicita('2S')">2♠</button>
+        <button class="btn-bid" data-bid="2NT" onclick="scegliLicita('2NT')">2NT</button>
+      </div>
+      <div class="riga-licita">
+        <button class="btn-bid" data-bid="3C" onclick="scegliLicita('3C')">3♣</button>
+        <button class="btn-bid" data-bid="3D" onclick="scegliLicita('3D')">3<span class="rosso">♦</span></button>
+        <button class="btn-bid" data-bid="3H" onclick="scegliLicita('3H')">3<span class="rosso">♥</span></button>
+        <button class="btn-bid" data-bid="3S" onclick="scegliLicita('3S')">3♠</button>
+        <button class="btn-bid" data-bid="3NT" onclick="scegliLicita('3NT')">3NT</button>
+      </div>
+      <div class="riga-licita">
+        <button class="btn-bid" data-bid="4H" onclick="scegliLicita('4H')">4<span class="rosso">♥</span></button>
+        <button class="btn-bid" data-bid="4S" onclick="scegliLicita('4S')">4♠</button>
+      </div>
+    </div>
+
+    <div id="risultato"></div>
+
+    <button class="btn-nuova" onclick="nuovaMano()">Nuova mano</button>
+  </div>
+
+  <!-- TAB 2: Predisposto per la seconda dichiarazione del Rispondente -->
+  <div id="tab-rispondente" style="display:none;">
+    <div class="placeholder-box">
+      <strong>2ª dichiarazione del Rispondente</strong><br><br>
+      Questa sezione sarà aggiunta nel prossimo passo (dopo aver completato la pratica sulla 2ª dichiarazione dell'Apertore).
+    </div>
+  </div>
+</div>
+
+<script>
+const semi = ["♠", "♥", "♦", "♣"];
+const valori = [
+  {c:"A", p:4}, {c:"K", p:3}, {c:"Q", p:2}, {c:"J", p:1},
+  {c:"10", p:0}, {c:"9", p:0}, {c:"8", p:0},
+  {c:"7", p:0}, {c:"6", p:0}, {c:"5", p:0},
+  {c:"4", p:0}, {c:"3", p:0}, {c:"2", p:0}
+];
+const ordineValori = ["A","K","Q","J","10","9","8","7","6","5","4","3","2"];
+const ordineLicite = [
+  "1C", "1D", "1H", "1S", "1NT",
+  "2C", "2D", "2H", "2S", "2NT",
+  "3C", "3D", "3H", "3S", "3NT",
+  "4C", "4D", "4H", "4S"
+];
+
+const gifPositive = [
+  "gif/positive/einstein.gif", "gif/positive/frank_j.gif", "gif/positive/homer.gif",
+  "gif/positive/obama.gif", "gif/positive/scimmia.gif", "gif/positive/spongi.gif",
+  "gif/positive/very_good.gif", "gif/positive/very_good_2.gif"
+];
+const gifNegative = [
+  "gif/negative/gif_pinguino.gif", "gif/negative/nero_no.gif", "gif/negative/no.gif",
+  "gif/negative/pappagallo_no.gif", "gif/negative/theoffice_no.gif", "gif/negative/tom_jerry.gif",
+  "gif/negative/uccello_no.gif", "gif/negative/whiskyno.gif"
+];
+
+let manoUtente = null;
+let manoCompagno = null;
+let aperturaAttesa = "";
+let rispostaCompagno = "";
+let fase = 1; // 1 = apertura, 2 = seconda dichiarazione, 3 = completato
+
+function cambiaTab(tab) {
+  document.getElementById("tab-apertore").style.display = tab === "apertore" ? "block" : "none";
+  document.getElementById("tab-rispondente").style.display = tab === "rispondente" ? "block" : "none";
+  document.getElementById("tab-btn-apertore").classList.toggle("attiva", tab === "apertore");
+  document.getElementById("tab-btn-rispondente").classList.toggle("attiva", tab === "rispondente");
+}
+
+function creaMazzo() {
+  const mazzo = [];
+  semi.forEach(s => {
+    valori.forEach(v => mazzo.push({...v, seme: s}));
+  });
+  for (let i = mazzo.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [mazzo[i], mazzo[j]] = [mazzo[j], mazzo[i]];
+  }
+  return mazzo;
+}
+
+function analizzaMano(carte) {
+  const punti = carte.reduce((tot, c) => tot + c.p, 0);
+  const conti = {
+    "♠": carte.filter(c => c.seme === "♠").length,
+    "♥": carte.filter(c => c.seme === "♥").length,
+    "♦": carte.filter(c => c.seme === "♦").length,
+    "♣": carte.filter(c => c.seme === "♣").length
+  };
+  const dist = Object.values(conti).sort((a, b) => b - a);
+  const bilanciata =
+    (dist[0] === 4 && dist[1] === 3 && dist[2] === 3 && dist[3] === 3) ||
+    (dist[0] === 4 && dist[1] === 4 && dist[2] === 3 && dist[3] === 2) ||
+    (dist[0] === 5 && dist[1] === 3 && dist[2] === 3 && dist[3] === 2);
+  const is4333 = dist[0] === 4 && dist[1] === 3 && dist[2] === 3 && dist[3] === 3;
+
+  return { carte, punti, conti, dist, bilanciata, is4333 };
+}
+
+function calcolaApertura(m) {
+  const s = m.conti["♠"], h = m.conti["♥"], d = m.conti["♦"], c = m.conti["♣"];
+  if (m.punti >= 15 && m.punti <= 17 && m.bilanciata) return "1NT";
+  if (m.punti >= 12 && m.punti <= 20) {
+    if (s === Math.max(s, h, d, c) && s >= 5) return "1S";
+    if (h === Math.max(h, d, c) && h >= 5) return "1H";
+    if (d === Math.max(d, c) && d >= 4) return "1D";
+    return "1C";
+  }
+  return null;
+}
+
+function semeToBid(seme, livello) {
+  const map = { "♣": "C", "♦": "D", "♥": "H", "♠": "S" };
+  return livello + map[seme];
+}
+
+function bidToSeme(bid) {
+  const map = { C: "♣", D: "♦", H: "♥", S: "♠" };
+  return map[bid.slice(1)];
+}
+
+function scegliTraColori(candidati, conti, livello) {
+  const ordineAlto = ["♠", "♥", "♦", "♣"];
+  const ordineEconomico = ["♣", "♦", "♥", "♠"];
+  const lunghi = candidati.filter(s => conti[s] >= 5);
+  if (lunghi.length >= 2) {
+    return semeToBid(ordineAlto.find(s => lunghi.includes(s)), livello);
+  }
+  if (lunghi.length === 1) {
+    return semeToBid(lunghi[0], livello);
+  }
+  return semeToBid(ordineEconomico.find(s => candidati.includes(s)), livello);
+}
+
+/**
+ * Stessa logica di risposte-colore.html (Lezione 9), restituisce la risposta del compagno
+ * e poi filtriamo in generaMani() affinché sia una risposta a colore a livello 1 (1D, 1H, 1S).
+ */
+function calcolaRispostaCompagno(apertura, r) {
+  const p = r.punti;
+  const s = r.conti["♠"], h = r.conti["♥"], d = r.conti["♦"], c = r.conti["♣"];
+
+  if (p <= 4) return "PASS";
+
+  if ((apertura === "1H" || apertura === "1S") && p <= 11 && !r.is4333) {
+    const atout = apertura === "1H" ? h : s;
+    if (atout >= 4) {
+      const corto = Math.min(...Object.values(r.conti));
+      if (p + (atout - corto) >= 12) return apertura === "1H" ? "4H" : "4S";
+    }
+  }
+
+  const candidatiLv1 = [];
+  if (apertura === "1C") {
+    if (d >= 4) candidatiLv1.push("♦");
+    if (h >= 4) candidatiLv1.push("♥");
+    if (s >= 4) candidatiLv1.push("♠");
+  } else if (apertura === "1D") {
+    if (h >= 4) candidatiLv1.push("♥");
+    if (s >= 4) candidatiLv1.push("♠");
+  } else if (apertura === "1H") {
+    if (s >= 4) candidatiLv1.push("♠");
+  }
+
+  const haFitNobile = (apertura === "1H" && h >= 3) || (apertura === "1S" && s >= 3);
+
+  if ((apertura === "1C" || apertura === "1D") && p >= 12 && c >= 5 && (h === 4 || s === 4)) {
+    return "2C";
+  }
+  if (apertura === "1H" && p >= 12 && s === 4 && (c >= 5 || d >= 5)) {
+    const minori = [];
+    if (d >= 5) minori.push("♦");
+    if (c >= 5) minori.push("♣");
+    return scegliTraColori(minori, r.conti, 2);
+  }
+  if (p >= 12 && candidatiLv1.length > 0) {
+    return scegliTraColori(candidatiLv1, r.conti, 1);
+  }
+  if (haFitNobile && p <= 11) {
+    return p <= 9 ? (apertura === "1H" ? "2H" : "2S") : (apertura === "1H" ? "3H" : "3S");
+  }
+  if (candidatiLv1.length > 0) {
+    return scegliTraColori(candidatiLv1, r.conti, 1);
+  }
+  return "OTHER";
+}
+
+function generaMani() {
+  while (true) {
+    const mazzo = creaMazzo();
+    const ap = analizzaMano(mazzo.slice(0, 13));
+    const apertura = calcolaApertura(ap);
+    // Per avere risposte a colore a livello 1 (1♦, 1♥, 1♠), l'apertura deve essere 1♣, 1♦ o 1♥
+    if (!["1C", "1D", "1H"].includes(apertura)) continue;
+
+    const risp = analizzaMano(mazzo.slice(13, 26));
+    if (risp.punti > 15) continue;
+
+    const bidRisp = calcolaRispostaCompagno(apertura, risp);
+    if (!["1D", "1H", "1S"].includes(bidRisp)) continue;
+
+    return { ap, risp, apertura, bidRisp };
+  }
+}
+
+/**
+ * Motore della 2ª dichiarazione dell'Apertore dopo risposta 1 su 1 (Lezione 10, pag. 35-36).
+ */
+function calcolaRidichiarazioneApertore(apertura, risposta, ap) {
+  const p = ap.punti;
+  const isRovescio = p >= 16;
+  const semeRisp = bidToSeme(risposta);
+  const semeAp = bidToSeme(apertura);
+  const haFit = ap.conti[semeRisp] >= 4;
+  const isNobileRisp = risposta === "1H" || risposta === "1S";
+
+  // 1. Fit in un nobile (precedenza assoluta!)
+  if (haFit && isNobileRisp) {
+    const num = risposta === "1H" ? "♥" : "♠";
+    if (!isRovescio) {
+      const bid = semeToBid(num, 2);
+      return {
+        valide: [bid],
+        spiegazione: `Mano di Diritto (12–15) con fit 4° a ${num}: il fit nel nobile ha la precedenza assoluta, si appoggia a livello 2 (${formattaBidTesto(bid)}).`
+      };
+    }
+    if (p <= 18) {
+      const bid = semeToBid(num, 3);
+      return {
+        valide: [bid],
+        spiegazione: `Mano di Rovescio minimo (16–18) con fit 4° a ${num}: si appoggia a salto a livello 3 (${formattaBidTesto(bid)}), superando il Livello di Guardia.`
+      };
+    }
+    const bid = semeToBid(num, 4);
+    return {
+      valide: [bid],
+      spiegazione: `Mano di Rovescio massimo (19–20) con fit 4° a ${num}: si chiude direttamente a manche (${formattaBidTesto(bid)}).`
+    };
+  }
+
+  // 2. Mano BILANCIATA (12-14 Diritto, 18-20 Rovescio)
+  if (ap.bilanciata) {
+    if (!isRovescio) {
+      // Livello di Guardia = 1NT. Dichiaro un colore 4° solo se resta sotto 1NT.
+      const idx1NT = ordineLicite.indexOf("1NT");
+      const idxRisp = ordineLicite.indexOf(risposta);
+      const candidatiSotto1NT = ["♦", "♥", "♠"].filter(seme => {
+        if (ap.conti[seme] < 4 || seme === semeRisp || seme === semeAp) return false;
+        const idxBid = ordineLicite.indexOf(semeToBid(seme, 1));
+        return idxBid > idxRisp && idxBid < idx1NT;
+      });
+
+      if (candidatiSotto1NT.length > 0) {
+        const bid = scegliTraColori(candidatiSotto1NT, ap.conti, 1);
+        return {
+          valide: [bid],
+          spiegazione: `Mano di Diritto bilanciata (12–14): il Livello di Guardia è 1NT. Puoi descrivere la quarta di ${bidToSeme(bid)} restando al di sotto di 1NT (${formattaBidTesto(bid)}).`
+        };
+      }
+      return {
+        valide: ["1NT"],
+        spiegazione: "Mano di Diritto bilanciata (12–14): il Livello di Guardia è 1NT e non hai quarte dichiarabili al di sotto di 1NT, quindi dichiari 1NT."
+      };
+    } else {
+      // Bilanciata 18-20 -> salto a 2NT
+      return {
+        valide: ["2NT"],
+        spiegazione: "Mano di Rovescio bilanciata (18–20 punti): troppo forte per aprire 1NT e troppo debole per 2NT, descrivi ora la tua forza con il salto a 2NT."
+      };
+    }
+  }
+
+  // 3. Fit a Quadri (1♣ - 1♦) con mano sbilanciata:
+  // Prima cerca eventuali nobili 4° (sotto o sopra LDG in base a Diritto/Rovescio); se non ci sono, appoggia Quadri.
+  const idxLDG = ordineLicite.indexOf(semeToBid(semeAp, 2));
+  const idxRisp = ordineLicite.indexOf(risposta);
+
+  // Altri colori di almeno 4 carte (diversi dal colore d'apertura e dal colore di risposta)
+  const altriColori = ["♠", "♥", "♦", "♣"].filter(seme =>
+    seme !== semeAp && seme !== semeRisp && ap.conti[seme] >= 4
+  );
+
+  if (!isRovescio) {
+    // DIRITTO SBILANCIATA (12-15): Livello di Guardia = 2 nel colore di apertura
+    if (haFit && risposta === "1D") {
+      // Su 1♣ - 1♦ con fit ♦ e nessun nobile 4° -> 2♦ (entro LDG? 2♦ è sopra 2♣, ma il fit autorizza 2♦)
+      const nobili4 = ["♥", "♠"].filter(n => ap.conti[n] >= 4);
+      if (nobili4.length > 0) {
+        const bid = semeToBid(nobili4[0], 1);
+        return {
+          valide: [bid],
+          spiegazione: `Mano di Diritto sbilanciata: prima di appoggiare un minore, cerchi il fit nobile restando sotto il Livello di Guardia (2♣) con ${formattaBidTesto(bid)}.`
+        };
+      }
+      return {
+        valide: ["2D"],
+        spiegazione: "Mano di Diritto sbilanciata (12–15) con fit 4° a ♦ e senza nobili quarti: appoggi a 2♦."
+      };
+    }
+
+    // Cerca secondo colore dichiarabile al di sotto del LDG
+    const candidatiSottoLDG = [];
+    altriColori.forEach(seme => {
+      const b1 = semeToBid(seme, 1);
+      const b2 = semeToBid(seme, 2);
+      const idx1 = ordineLicite.indexOf(b1);
+      const idx2 = ordineLicite.indexOf(b2);
+      if (idx1 > idxRisp && idx1 < idxLDG) {
+        candidatiSottoLDG.push({ seme, bid: b1 });
+      } else if (idx2 > idxRisp && idx2 < idxLDG) {
+        candidatiSottoLDG.push({ seme, bid: b2 });
+      }
+    });
+
+    if (candidatiSottoLDG.length > 0) {
+      // Preferisci eventuale nobile/più economico tra quelli sotto LDG
+      const scelto = candidatiSottoLDG.sort((a, b) => ordineLicite.indexOf(a.bid) - ordineLicite.indexOf(b.bid))[0];
+      return {
+        valide: [scelto.bid],
+        spiegazione: `Mano di Diritto sbilanciata (12–15): il Livello di Guardia è ${formattaBidTesto(semeToBid(semeAp, 2))}. Puoi descrivere le ${scelto.seme} restando al di sotto con ${formattaBidTesto(scelto.bid)}.`
+      };
+    }
+
+    // Nessun colore sotto LDG -> ripete il proprio colore a livello 2
+    const rip = semeToBid(semeAp, 2);
+    return {
+      valide: [rip],
+      spiegazione: `Mano di Diritto sbilanciata (12–15): non puoi mostrare un altro colore senza superare il Livello di Guardia (${formattaBidTesto(rip)}), quindi ripeti il tuo colore lungo (${formattaBidTesto(rip)}).`
+    };
+  } else {
+    // ROVESCIO SBILANCIATA (16-20): DEVE sempre superare il Livello di Guardia!
+    if (haFit && risposta === "1D") {
+      const nobili4 = ["♥", "♠"].filter(n => ap.conti[n] >= 4);
+      if (nobili4.length > 0) {
+        const bid = semeToBid(nobili4[0], 2);
+        return {
+          valide: [bid],
+          spiegazione: `Mano di Rovescio sbilanciata (16–20): superi il Livello di Guardia (2♣) dichiarando a salto ${formattaBidTesto(bid)}.`
+        };
+      }
+      return {
+        valide: ["3D"],
+        spiegazione: "Mano di Rovescio sbilanciata (16–20) con fit 4° a ♦: appoggi a salto a 3♦ superando il Livello di Guardia."
+      };
+    }
+
+    if (altriColori.length > 0) {
+      // Per ogni colore 4°+, trova la dichiarazione più bassa che sia > risposta E > LDG
+      const scelte = altriColori.map(seme => {
+        const b2 = semeToBid(seme, 2);
+        const b3 = semeToBid(seme, 3);
+        const bid = (ordineLicite.indexOf(b2) > idxRisp && ordineLicite.indexOf(b2) > idxLDG) ? b2 : b3;
+        return { seme, bid };
+      });
+      // Preferisci il più economico (o nobile se disponibile)
+      const scelto = scelte.sort((a, b) => ordineLicite.indexOf(a.bid) - ordineLicite.indexOf(b.bid))[0];
+      const salto = ordineLicite.indexOf(semeToBid(scelto.seme, 1)) > idxRisp ||
+                    (ordineLicite.indexOf(semeToBid(scelto.seme, 2)) > idxRisp && ordineLicite.indexOf(semeToBid(scelto.seme, 2)) < idxLDG);
+      return {
+        valide: [scelto.bid],
+        spiegazione: salto
+          ? `Mano di Rovescio sbilanciata (16–20): devi superare il Livello di Guardia (${formattaBidTesto(semeToBid(semeAp, 2))}), quindi descrivi le ${scelto.seme} saltando a ${formattaBidTesto(scelto.bid)}.`
+          : `Mano di Rovescio sbilanciata (16–20): descrivi le ${scelto.seme} con ${formattaBidTesto(scelto.bid)}, superando il Livello di Guardia (${formattaBidTesto(semeToBid(semeAp, 2))}).`
+      };
+    }
+
+    // Monocolore di Rovescio -> salto a livello 3 nel colore di apertura
+    const rip3 = semeToBid(semeAp, 3);
+    return {
+      valide: [rip3],
+      spiegazione: `Mano di Rovescio monocolore (16–20): superi il Livello di Guardia ripetendo a salto il tuo colore lungo (${formattaBidTesto(rip3)}).`
+    };
+  }
+}
+
+function formattaBid(bid) {
+  if (bid === "PASS") return "Passo";
+  return bid
+    .replace("C", "♣")
+    .replace("D", "<span class='rosso'>♦</span>")
+    .replace("H", "<span class='rosso'>♥</span>")
+    .replace("S", "♠");
+}
+
+function formattaBidTesto(bid) {
+  if (bid === "PASS") return "Passo";
+  return bid.replace("C", "♣").replace("D", "♦").replace("H", "♥").replace("S", "♠");
+}
+
+function renderManoHTML(mano, mostraPunti) {
+  let html = "<table class='mano'>";
+  semi.forEach(s => {
+    const carteSeme = mano.carte
+      .filter(c => c.seme === s)
+      .sort((a, b) => ordineValori.indexOf(a.c) - ordineValori.indexOf(b.c))
+      .map(c => c.c)
+      .join(" ");
+    const classeColore = (s === "♥" || s === "♦") ? "seme rosso" : "seme";
+    html += `<tr><td class="${classeColore}">${s}</td><td class="carte">${carteSeme || "—"}</td></tr>`;
+  });
+  html += "</table>";
+  if (mostraPunti) {
+    html += `<div class="punti-badge">${mano.punti} punti</div>`;
+  }
+  return html;
+}
+
+function renderAsta() {
+  let html = `<table class="tabella-asta"><thead><tr><th>Tu (Apertore)</th><th>Compagno</th></tr></thead><tbody>`;
+  if (fase === 1) {
+    html += `<tr><td class="licita-turno">apri…</td><td></td></tr>`;
+  } else if (fase === 2) {
+    html += `<tr><td><span class="licita-pill">${formattaBid(aperturaAttesa)}</span></td><td><span class="licita-pill">${formattaBid(rispostaCompagno)}</span></td></tr>`;
+    html += `<tr><td class="licita-turno">ridichiara…</td><td></td></tr>`;
+  } else {
+    const rid = calcolaRidichiarazioneApertore(aperturaAttesa, rispostaCompagno, manoUtente).valide[0];
+    html += `<tr><td><span class="licita-pill">${formattaBid(aperturaAttesa)}</span></td><td><span class="licita-pill">${formattaBid(rispostaCompagno)}</span></td></tr>`;
+    html += `<tr><td><span class="licita-pill">${formattaBid(rid)}</span></td><td></td></tr>`;
+  }
+  html += `</tbody></table>`;
+  document.getElementById("asta").innerHTML = html;
+}
+
+function aggiornaPulsantiera() {
+  const buttons = document.querySelectorAll("#pulsantiera .btn-bid");
+  if (fase === 3) {
+    buttons.forEach(b => b.disabled = true);
+    return;
+  }
+  if (fase === 1) {
+    buttons.forEach(b => b.disabled = false);
+    return;
+  }
+  const idxRisp = ordineLicite.indexOf(rispostaCompagno);
+  buttons.forEach(b => {
+    const bid = b.getAttribute("data-bid");
+    b.disabled = ordineLicite.indexOf(bid) <= idxRisp;
+  });
+}
+
+function scegliLicita(scelta) {
+  if (fase === 3) return;
+
+  if (fase === 1) {
+    if (scelta !== aperturaAttesa) {
+      const gif = gifNegative[Math.floor(Math.random() * gifNegative.length)];
+      document.getElementById("risultato").innerHTML = `
+        <div class="spiegazione errore">
+          <strong>Riprova ❌</strong><br>
+          Non è l'apertura corretta per questa mano.
+        </div>
+        <img src="${gif}" class="feedback-img" alt="Riprova">
+      `;
+      return;
+    }
+
+    fase = 2;
+    document.getElementById("step-banner").innerText = "Passo 2: Scegli la tua seconda dichiarazione";
+    renderAsta();
+    aggiornaPulsantiera();
+
+    const gif = gifPositive[Math.floor(Math.random() * gifPositive.length)];
+    document.getElementById("risultato").innerHTML = `
+      <div class="spiegazione">
+        <strong>Apertura corretta! 👍 (${formattaBid(aperturaAttesa)})</strong><br>
+        Il Compagno risponde <strong>${formattaBid(rispostaCompagno)}</strong> (1 su 1, forzante). Ora descrivi forza e distribuzione!
+      </div>
+      <img src="${gif}" class="feedback-img" alt="Ottimo!">
+    `;
+    return;
+  }
+
+  // Fase 2: Seconda dichiarazione dell'Apertore
+  const attesa = calcolaRidichiarazioneApertore(aperturaAttesa, rispostaCompagno, manoUtente);
+  if (!attesa.valide.includes(scelta)) {
+    const gif = gifNegative[Math.floor(Math.random() * gifNegative.length)];
+    document.getElementById("risultato").innerHTML = `
+      <div class="spiegazione errore">
+        <strong>Riprova ❌</strong><br>
+        Controlla se hai mano di Diritto (12–15) o di Rovescio (16–20), se sei bilanciato o sbilanciato, e il Livello di Guardia!
+      </div>
+      <img src="${gif}" class="feedback-img" alt="Riprova">
+    `;
+    return;
+  }
+
+  fase = 3;
+  document.getElementById("step-banner").innerText = "Sequenza completata!";
+  renderAsta();
+  aggiornaPulsantiera();
+
+  // Mostra punti e mano del compagno
+  document.getElementById("tua-mano").innerHTML = renderManoHTML(manoUtente, true);
+  document.getElementById("mano-compagno").innerHTML = renderManoHTML(manoCompagno, true);
+  document.getElementById("box-compagno").style.display = "block";
+
+  const gif = gifPositive[Math.floor(Math.random() * gifPositive.length)];
+  document.getElementById("risultato").innerHTML = `
+    <div class="spiegazione fine">
+      <strong>Ottimo! 👍 (${formattaBid(scelta)})</strong><br>
+      ${attesa.spiegazione}
+    </div>
+    <img src="${gif}" class="feedback-img" alt="Ottimo!">
+  `;
+}
+
+function nuovaMano() {
+  const { ap, risp, apertura, bidRisp } = generaMani();
+  manoUtente = ap;
+  manoCompagno = risp;
+  aperturaAttesa = apertura;
+  rispostaCompagno = bidRisp;
+  fase = 1;
+
+  document.getElementById("step-banner").innerText = "Passo 1: Scegli la tua apertura";
+  document.getElementById("tua-mano").innerHTML = renderManoHTML(manoUtente, false);
+  document.getElementById("box-compagno").style.display = "none";
+  document.getElementById("risultato").innerHTML = "";
+
+  renderAsta();
+  aggiornaPulsantiera();
+}
+
+nuovaMano();
+</script>
+</body>
+</html>

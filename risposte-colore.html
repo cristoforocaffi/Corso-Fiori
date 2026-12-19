@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risposte alle aperture a colore - Corso Fiori</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #0b5d2a, #063d1a);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 12px 40px;
+    box-sizing: border-box;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+  }
+
+  .nav a:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .nav a.active {
+    background: #f4d03f;
+    color: #1a1a1a;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin: 8px 0 14px;
+  }
+
+  .modalita {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .modalita button {
+    margin: 0;
+    padding: 9px 14px;
+    font-size: 15px;
+    font-weight: bold;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .modalita button:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .modalita button.attiva {
+    background: #f4d03f;
+    color: #1a1a1a;
+    border-color: #f4d03f;
+  }
+
+  .apertura-banner {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.95);
+    color: #1a1a1a;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  }
+
+  .tavolo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .box-mano {
+    background: white;
+    color: black;
+    padding: 16px 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.45);
+    min-width: 220px;
+  }
+
+  .box-mano h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #0b5d2a;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 6px;
+  }
+
+  .punti-badge {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #555;
+    font-weight: bold;
+  }
+
+  .mano {
+    margin: 0 auto;
+    font-size: 19px;
+    border-collapse: collapse;
+  }
+
+  .mano td {
+    padding: 3px 6px;
+  }
+
+  .seme {
+    width: 26px;
+    text-align: right;
+    font-weight: bold;
+  }
+
+  .rosso {
+    color: #c0392b;
+  }
+
+  .carte {
+    text-align: left;
+    font-family: monospace;
+    letter-spacing: 1px;
+  }
+
+  .bottoni-licita {
+    background: rgba(0, 0, 0, 0.22);
+    padding: 14px;
+    border-radius: 12px;
+    margin: 10px auto 14px;
+  }
+
+  .riga-licita {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .riga-licita:last-child {
+    margin-bottom: 0;
+  }
+
+  .btn-bid {
+    padding: 11px 14px;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #1a1a1a;
+    cursor: pointer;
+    min-width: 56px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .btn-bid:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #f9f9f9;
+  }
+
+  .btn-bid:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .btn-pass {
+    background: #2ecc71;
+    color: #063d1a;
+    min-width: 96px;
+  }
+
+  .btn-pass:hover:not(:disabled) {
+    background: #27ae60;
+    color: white;
+  }
+
+  #risultato {
+    min-height: 44px;
+    margin: 12px 0;
+  }
+
+  .spiegazione {
+    background: rgba(255, 255, 255, 0.96);
+    color: #1a1a1a;
+    border-left: 6px solid #2ecc71;
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: left;
+    margin: 10px auto;
+    max-width: 540px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  }
+
+  .spiegazione.errore {
+    border-left-color: #e74c3c;
+  }
+
+  .feedback-img {
+    margin-top: 10px;
+    width: 120px;
+    border-radius: 10px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .btn-nuova {
+    margin-top: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background: #f4d03f;
+    color: #1a1a1a;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  }
+
+  .btn-nuova:hover {
+    background: #f7dc6f;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="nav">
+    <a href="index.html">Aperture</a>
+    <a href="sviluppi-nt.html">Sviluppi 1NT / 2NT</a>
+    <a href="risposte-colore.html" class="active">Risposte 1 a colore</a>
+    <a href="lezione10.html">2ª dich. Apertore</a>
+    <a href="lezione10-rispondente.html">2ª dich. Rispondente</a>
+    <a href="lezione11.html">Lez. 11: Intervento</a>
+    <a href="lezione12.html">Lez. 12: Dopo Intervento</a>
+    <a href="teoria.html">Teoria</a>
+  </nav>
+
+  <h1>Risposte alle aperture di 1 a colore</h1>
+  <div style="margin-bottom:14px;"><a href="teoria.html#risposte-colore" style="display:inline-block;text-decoration:none;background:rgba(255,255,255,0.16);color:white;border:1px solid rgba(255,255,255,0.35);padding:6px 14px;border-radius:8px;font-size:13px;font-weight:bold;">📖 Riassunto Teoria: Lezione 9</a></div>
+
+  <div class="modalita">
+    <button id="btn-RANDOM" class="attiva" onclick="cambiaFiltro('RANDOM')">Casuale</button>
+    <button id="btn-1C" onclick="cambiaFiltro('1C')">1♣</button>
+    <button id="btn-1D" onclick="cambiaFiltro('1D')">1<span class="rosso">♦</span></button>
+    <button id="btn-1H" onclick="cambiaFiltro('1H')">1<span class="rosso">♥</span></button>
+    <button id="btn-1S" onclick="cambiaFiltro('1S')">1♠</button>
+  </div>
+
+  <div class="apertura-banner" id="apertura-banner"></div>
+
+  <div class="tavolo">
+    <div class="box-mano">
+      <h3>La tua mano (Rispondente)</h3>
+      <div id="tua-mano"></div>
+    </div>
+
+    <div class="box-mano" id="box-compagno" style="display:none;">
+      <h3>Mano del Compagno (Apertore)</h3>
+      <div id="mano-compagno"></div>
+    </div>
+  </div>
+
+  <div class="bottoni-licita" id="pulsantiera">
+    <div class="riga-licita">
+      <button class="btn-bid" data-bid="1D" onclick="scegliRisposta('1D')">1<span class="rosso">♦</span></button>
+      <button class="btn-bid" data-bid="1H" onclick="scegliRisposta('1H')">1<span class="rosso">♥</span></button>
+      <button class="btn-bid" data-bid="1S" onclick="scegliRisposta('1S')">1♠</button>
+      <button class="btn-bid" data-bid="1NT" onclick="scegliRisposta('1NT')">1NT</button>
+    </div>
+    <div class="riga-licita">
+      <button class="btn-bid" data-bid="2C" onclick="scegliRisposta('2C')">2♣</button>
+      <button class="btn-bid" data-bid="2D" onclick="scegliRisposta('2D')">2<span class="rosso">♦</span></button>
+      <button class="btn-bid" data-bid="2H" onclick="scegliRisposta('2H')">2<span class="rosso">♥</span></button>
+      <button class="btn-bid" data-bid="2S" onclick="scegliRisposta('2S')">2♠</button>
+      <button class="btn-bid" data-bid="2NT" onclick="scegliRisposta('2NT')">2NT</button>
+    </div>
+    <div class="riga-licita">
+      <button class="btn-bid" data-bid="3C" onclick="scegliRisposta('3C')">3♣</button>
+      <button class="btn-bid" data-bid="3D" onclick="scegliRisposta('3D')">3<span class="rosso">♦</span></button>
+      <button class="btn-bid" data-bid="3H" onclick="scegliRisposta('3H')">3<span class="rosso">♥</span></button>
+      <button class="btn-bid" data-bid="3S" onclick="scegliRisposta('3S')">3♠</button>
+      <button class="btn-bid" data-bid="3NT" onclick="scegliRisposta('3NT')">3NT</button>
+    </div>
+    <div class="riga-licita">
+      <button class="btn-bid" data-bid="4H" onclick="scegliRisposta('4H')">4<span class="rosso">♥</span></button>
+      <button class="btn-bid" data-bid="4S" onclick="scegliRisposta('4S')">4♠</button>
+      <button class="btn-bid btn-pass" data-bid="PASS" onclick="scegliRisposta('PASS')">Passo</button>
+    </div>
+  </div>
+
+  <div id="risultato"></div>
+
+  <button class="btn-nuova" onclick="nuovaMano()">Nuova mano</button>
+</div>
+
+<script>
+const semi = ["♠", "♥", "♦", "♣"];
+const valori = [
+  {c:"A", p:4}, {c:"K", p:3}, {c:"Q", p:2}, {c:"J", p:1},
+  {c:"10", p:0}, {c:"9", p:0}, {c:"8", p:0},
+  {c:"7", p:0}, {c:"6", p:0}, {c:"5", p:0},
+  {c:"4", p:0}, {c:"3", p:0}, {c:"2", p:0}
+];
+const ordineValori = ["A","K","Q","J","10","9","8","7","6","5","4","3","2"];
+const ordineLicite = [
+  "1C", "1D", "1H", "1S", "1NT",
+  "2C", "2D", "2H", "2S", "2NT",
+  "3C", "3D", "3H", "3S", "3NT",
+  "4C", "4D", "4H", "4S"
+];
+
+const gifPositive = [
+  "gif/positive/einstein.gif", "gif/positive/frank_j.gif", "gif/positive/homer.gif",
+  "gif/positive/obama.gif", "gif/positive/scimmia.gif", "gif/positive/spongi.gif",
+  "gif/positive/very_good.gif", "gif/positive/very_good_2.gif"
+];
+const gifNegative = [
+  "gif/negative/gif_pinguino.gif", "gif/negative/nero_no.gif", "gif/negative/no.gif",
+  "gif/negative/pappagallo_no.gif", "gif/negative/theoffice_no.gif", "gif/negative/tom_jerry.gif",
+  "gif/negative/uccello_no.gif", "gif/negative/whiskyno.gif"
+];
+
+let filtroApertura = "RANDOM";
+let aperturaCorrente = "1C";
+let manoCompagno = null;
+let manoUtente = null;
+let quizRisolto = false;
+
+function creaMazzo() {
+  const mazzo = [];
+  semi.forEach(s => {
+    valori.forEach(v => mazzo.push({...v, seme: s}));
+  });
+  for (let i = mazzo.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [mazzo[i], mazzo[j]] = [mazzo[j], mazzo[i]];
+  }
+  return mazzo;
+}
+
+function analizzaMano(carte) {
+  const punti = carte.reduce((tot, c) => tot + c.p, 0);
+  const conti = {
+    "♠": carte.filter(c => c.seme === "♠").length,
+    "♥": carte.filter(c => c.seme === "♥").length,
+    "♦": carte.filter(c => c.seme === "♦").length,
+    "♣": carte.filter(c => c.seme === "♣").length
+  };
+  const dist = Object.values(conti).sort((a, b) => b - a);
+  const bilanciata =
+    (dist[0] === 4 && dist[1] === 3 && dist[2] === 3 && dist[3] === 3) ||
+    (dist[0] === 4 && dist[1] === 4 && dist[2] === 3 && dist[3] === 2) ||
+    (dist[0] === 5 && dist[1] === 3 && dist[2] === 3 && dist[3] === 2);
+  const is4333 = dist[0] === 4 && dist[1] === 3 && dist[2] === 3 && dist[3] === 3;
+
+  return { carte, punti, conti, dist, bilanciata, is4333 };
+}
+
+function calcolaApertura(m) {
+  const s = m.conti["♠"], h = m.conti["♥"], d = m.conti["♦"], c = m.conti["♣"];
+  if (m.punti >= 15 && m.punti <= 17 && m.bilanciata) return "1NT";
+  if (m.punti >= 12 && m.punti <= 20) {
+    if (s === Math.max(s, h, d, c) && s >= 5) return "1S";
+    if (h === Math.max(h, d, c) && h >= 5) return "1H";
+    if (d === Math.max(d, c) && d >= 4) return "1D";
+    return "1C";
+  }
+  return null;
+}
+
+function generaMani() {
+  const target = filtroApertura === "RANDOM"
+    ? ["1C", "1D", "1H", "1S"][Math.floor(Math.random() * 4)]
+    : filtroApertura;
+
+  while (true) {
+    const mazzo = creaMazzo();
+    const ap = analizzaMano(mazzo.slice(0, 13));
+    if (calcolaApertura(ap) !== target) continue;
+
+    const risp = analizzaMano(mazzo.slice(13, 26));
+    // Limita a 0-15 punti per restare nel programma della Lezione 9 (esclude slam)
+    if (risp.punti > 15) continue;
+
+    return { ap, risp, apertura: target };
+  }
+}
+
+function semeToBid(seme, livello) {
+  const map = { "♣": "C", "♦": "D", "♥": "H", "♠": "S" };
+  return livello + map[seme];
+}
+
+function scegliTraColori(candidati, conti, livello) {
+  // Regola Lezione 9 p.3:
+  // - due colori lunghi (5+): il più alto di rango (♠ > ♥ > ♦ > ♣)
+  // - un lungo (5+) e un quarto (4): il lungo
+  // - due colori quarti: il più economico (♣ < ♦ < ♥ < ♠)
+  const ordineAlto = ["♠", "♥", "♦", "♣"];
+  const ordineEconomico = ["♣", "♦", "♥", "♠"];
+
+  const lunghi = candidati.filter(s => conti[s] >= 5);
+  if (lunghi.length >= 2) {
+    const scelto = ordineAlto.find(s => lunghi.includes(s));
+    return {
+      bid: semeToBid(scelto, livello),
+      motivo: "Con due colori lunghi (5+ carte) si inizia dal più alto di rango."
+    };
+  }
+  if (lunghi.length === 1) {
+    return {
+      bid: semeToBid(lunghi[0], livello),
+      motivo: "Con un colore lungo (5+ carte) e uno quarto si inizia dal più lungo."
+    };
+  }
+  const scelto = ordineEconomico.find(s => candidati.includes(s));
+  return {
+    bid: semeToBid(scelto, livello),
+    motivo: candidati.length > 1
+      ? "Con due colori quarti si inizia dal più economico."
+      : null
+  };
+}
+
+/**
+ * Motore della Lezione 9: prima risposta a 1♣, 1♦, 1♥, 1♠.
+ */
+function calcolaRispostaLezione9(apertura, r) {
+  const p = r.punti;
+  const s = r.conti["♠"], h = r.conti["♥"], d = r.conti["♦"], c = r.conti["♣"];
+
+  // 1. Passo (0-4 punti)
+  if (p <= 4) {
+    return {
+      valide: ["PASS"],
+      spiegazione: "Con 0–4 punti la manche è irraggiungibile (l'apertore ha al massimo 20 punti): si dice Passo."
+    };
+  }
+
+  // 2. Appoggio a livello 4 nel nobile (Legge di Rivalutazione, max 11 punti onori, 4+ atout, mano sbilanciata)
+  if ((apertura === "1H" || apertura === "1S") && p <= 11 && !r.is4333) {
+    const atout = apertura === "1H" ? h : s;
+    const semeAtout = apertura === "1H" ? "♥" : "♠";
+    if (atout >= 4) {
+      const corto = Math.min(...Object.values(r.conti));
+      const correttivo = atout - corto;
+      const rivalutato = p + correttivo;
+      if (rivalutato >= 12) {
+        const bid = apertura === "1H" ? "4H" : "4S";
+        return {
+          valide: [bid],
+          spiegazione: `Appoggio a manche con la Legge di Rivalutazione: hai ${p} punti onori + (${atout} atout − ${corto} del colore più corto) = ${rivalutato} punti rivalutati e fit ${atout}° a ${semeAtout}!`
+        };
+      }
+    }
+  }
+
+  // 3. Colori nuovi dichiarabili a livello 1 (5+ punti, forzante)
+  const candidatiLv1 = [];
+  if (apertura === "1C") {
+    if (d >= 4) candidatiLv1.push("♦");
+    if (h >= 4) candidatiLv1.push("♥");
+    if (s >= 4) candidatiLv1.push("♠");
+  } else if (apertura === "1D") {
+    if (h >= 4) candidatiLv1.push("♥");
+    if (s >= 4) candidatiLv1.push("♠");
+  } else if (apertura === "1H") {
+    if (s >= 4) candidatiLv1.push("♠");
+  }
+
+  // Nota: su apertura nobile (1♥/1♠), se ho fit nel nobile e 5-11 punti (senza rivalutazione a 4),
+  // con 1♥ posso avere 4♠ e 3♥: in Lezione 9 con 5-11 e fit si dà priorità all'appoggio o al colore nuovo a livello 1?
+  // Se ho 5-9 e 3♥ e 4♠ su 1♥: 1♠ è forzante (mostra 4+♠, 5+ punti); 2♥ è limitativo.
+  // Se ho 12+ punti e fit, la Lezione 9 p.2 dice esplicitamente: "non date mai appoggio immediato; dichiarate prima un colore nuovo".
+  const haFitNobile = (apertura === "1H" && h >= 3) || (apertura === "1S" && s >= 3);
+
+  // Su apertura minore (1♣/1♦), con 5+♣ e 4 in un nobile e forza FM (12+), si dichiara prima 2♣
+  if ((apertura === "1C" || apertura === "1D") && p >= 12 && c >= 5 && (h === 4 || s === 4)) {
+    return {
+      valide: ["2C"],
+      spiegazione: "Su apertura minore, con 5+ carte di ♣, un nobile 4° e forza Forzante a Manche (12+ punti), si dichiara prima 2♣ (FM)."
+    };
+  }
+
+  // Su apertura 1♥, con 4 carte di ♠, 5+ in un minore (♣ o ♦) e forza FM (12+), si dichiara prima il minore a livello 2
+  if (apertura === "1H" && p >= 12 && s === 4 && (c >= 5 || d >= 5)) {
+    const minoriLunghi = [];
+    if (d >= 5) minoriLunghi.push("♦");
+    if (c >= 5) minoriLunghi.push("♣");
+    const sceltaMin = scegliTraColori(minoriLunghi, r.conti, 2);
+    return {
+      valide: [sceltaMin.bid],
+      spiegazione: `Su 1♥, con 4 carte di ♠, un minore 5°+ e forza Forzante a Manche (12+ punti), si dichiara prima il minore a livello 2 (${formattaBidTesto(sceltaMin.bid)}).`
+    };
+  }
+
+  if (p >= 12 && candidatiLv1.length > 0) {
+    const scelta = scegliTraColori(candidatiLv1, r.conti, 1);
+    return {
+      valide: [scelta.bid],
+      spiegazione: `Colore nuovo a livello 1 (${formattaBidTesto(scelta.bid)}): mostra 5+ punti ed è forzante. Anche con 12+ punti si dichiara prima a livello 1 (mai a salto!).${scelta.motivo ? " " + scelta.motivo : ""}`
+    };
+  }
+
+  // Se 5-11 punti con fit nobile, l'appoggio ha la precedenza (salvo eventualmente 4♠ su 1♥ se senza fit a ♥)
+  if (haFitNobile && p <= 11) {
+    const semeAtout = apertura === "1H" ? "♥" : "♠";
+    if (p <= 9) {
+      const bid = apertura === "1H" ? "2H" : "2S";
+      return {
+        valide: [bid],
+        spiegazione: `Appoggio a livello 2 (${formattaBidTesto(bid)}): limitativo, mostra 5–9 punti e almeno 3 carte di ${semeAtout}.`
+      };
+    } else {
+      const bid = apertura === "1H" ? "3H" : "3S";
+      return {
+        valide: [bid],
+        spiegazione: `Appoggio a livello 3 (${formattaBidTesto(bid)}): invitante, mostra 10–11 punti e almeno 3 carte di ${semeAtout}.`
+      };
+    }
+  }
+
+  // Se 5-11 punti senza fit nobile (o apertura minore), dichiara colore nuovo a livello 1 se possibile
+  if (candidatiLv1.length > 0) {
+    const scelta = scegliTraColori(candidatiLv1, r.conti, 1);
+    const notaMinore = (apertura === "1C" && c >= 4) || (apertura === "1D" && d >= 4)
+      ? " Con un nobile 4° e fit minore si dichiara sempre prima il nobile."
+      : "";
+    return {
+      valide: [scelta.bid],
+      spiegazione: `Colore nuovo a livello 1 (${formattaBidTesto(scelta.bid)}): promette 4+ carte e almeno 5 punti (dichiarazione forzante).${notaMinore}${scelta.motivo ? " " + scelta.motivo : ""}`
+    };
+  }
+
+  // 4. Appoggi nel minore (quando non ci sono nobili 4°+ dichiarabili a livello 1)
+  if (apertura === "1D" && d >= 4 && p >= 5 && p <= 11) {
+    if (p <= 9) {
+      return {
+        valide: ["2D"],
+        spiegazione: "Appoggio limitativo a livello 2 (2♦): mostra fit a ♦ (4+ carte) con mano debole (5–9 punti), senza nobili 4° dichiarabili a livello 1."
+      };
+    }
+    return {
+      valide: ["3D"],
+      spiegazione: "Appoggio invitante a livello 3 (3♦): mostra 10–11 punti e almeno 4 carte di ♦ (senza nobili 4°)."
+    };
+  }
+
+  if (apertura === "1C" && c >= 6 && p >= 10 && p <= 11) {
+    return {
+      valide: ["3C"],
+      spiegazione: "Appoggio invitante a livello 3 (3♣): mostra 10–11 punti e 6+ carte di ♣ (senza colori quarti a ♦, ♥ o ♠)."
+    };
+  }
+
+  // 4b. Sesta invitante (10-11 punti) non dichiarabile a livello 1 -> livello 3
+  if (p >= 10 && p <= 11) {
+    const sesteInferiori = [];
+    if (apertura === "1S") {
+      if (h >= 6) sesteInferiori.push("♥");
+      if (d >= 6) sesteInferiori.push("♦");
+      if (c >= 6) sesteInferiori.push("♣");
+    } else if (apertura === "1H") {
+      if (d >= 6) sesteInferiori.push("♦");
+      if (c >= 6) sesteInferiori.push("♣");
+    } else if (apertura === "1D") {
+      if (c >= 6) sesteInferiori.push("♣");
+    }
+    if (sesteInferiori.length > 0) {
+      const semeScelto = ["♠", "♥", "♦", "♣"].find(x => sesteInferiori.includes(x));
+      const bid = semeToBid(semeScelto, 3);
+      return {
+        valide: [bid],
+        spiegazione: `Sesta invitante a livello 3 (${formattaBidTesto(bid)}): con 10–11 punti e almeno 6 carte di ${semeScelto}, non potendo dichiarare il colore a livello 1, lo si dichiara a livello 3.`
+      };
+    }
+  }
+
+  // 5. Mano da 5-11 punti senza fit, né colori a livello 1, né sesta invitante
+  if (p <= 10) {
+    return {
+      valide: ["1NT"],
+      spiegazione: "Risposta 1NT (5–10 punti, non forzante): nega 4+ carte nei colori dichiarabili a livello 1 e nega fit nei nobili."
+    };
+  }
+
+  if (p === 11) {
+    if (apertura === "1H" || apertura === "1S") {
+      return {
+        valide: ["2NT"],
+        spiegazione: "Risposta 2NT su apertura nobile (11 punti, invitante): senza fit né seste invitanti, si può dichiarare anche con mano non bilanciata."
+      };
+    }
+    if (r.bilanciata) {
+      return {
+        valide: ["2NT"],
+        spiegazione: "Risposta 2NT (11 punti, mano bilanciata, invitante): esclude fit e colori dichiarabili a livello 1."
+      };
+    }
+    return {
+      valide: ["1NT"],
+      spiegazione: "Risposta 1NT: con 11 punti su apertura minore ma mano non bilanciata (senza fit, sesta invitante o colore a livello 1), non si dichiara 2NT né livello 2 (12+)."
+    };
+  }
+
+  // 6. Mano da 12-15 punti senza colori dichiarabili a livello 1 -> Forcing Manche a livello 2 (2♣ / 2♦ / 2♥)
+  const candidatiLv2 = [];
+  if (apertura === "1D") {
+    candidatiLv2.push("♣");
+  } else if (apertura === "1H") {
+    if (d >= 5) candidatiLv2.push("♦"); // 1♥ - 2♦ promette 5+ carte
+    if (candidatiLv2.length === 0) candidatiLv2.push("♣"); // altrimenti 2♣ FM
+  } else if (apertura === "1S") {
+    if (h >= 5) candidatiLv2.push("♥"); // 1♠ - 2♥ promette 5+ carte
+    if (d >= 5) candidatiLv2.push("♦"); // 1♠ - 2♦ promette 5+ carte
+    if (candidatiLv2.length === 0) candidatiLv2.push("♣"); // altrimenti 2♣ FM
+  } else {
+    // 1♣ con 12-15 senza ♦/♥/♠ quarti -> 2♣ (Forzante a Manche)
+    return {
+      valide: ["2C"],
+      spiegazione: "Risposta 2♣ su 1♣: mostra 12+ punti ed è forzante fino a manche (FM)."
+    };
+  }
+
+  const scelta2 = scegliTraColori(candidatiLv2, r.conti, 2);
+  const notaFit = haFitNobile
+    ? " Con 12+ punti e fit non si appoggia subito a manche, ma si dichiara prima un colore nuovo (forzante)."
+    : "";
+  return {
+    valide: [scelta2.bid],
+    spiegazione: `Colore nuovo a livello 2 (${formattaBidTesto(scelta2.bid)}): mostra 12+ punti ed è forzante fino a manche.${notaFit}${scelta2.motivo ? " " + scelta2.motivo : ""}`
+  };
+}
+
+function formattaBid(bid) {
+  if (bid === "PASS") return "Passo";
+  return bid
+    .replace("C", "♣")
+    .replace("D", "<span class='rosso'>♦</span>")
+    .replace("H", "<span class='rosso'>♥</span>")
+    .replace("S", "♠");
+}
+
+function formattaBidTesto(bid) {
+  if (bid === "PASS") return "Passo";
+  return bid.replace("C", "♣").replace("D", "♦").replace("H", "♥").replace("S", "♠");
+}
+
+function renderManoHTML(mano, mostraPunti) {
+  let html = "<table class='mano'>";
+  semi.forEach(s => {
+    const carteSeme = mano.carte
+      .filter(c => c.seme === s)
+      .sort((a, b) => ordineValori.indexOf(a.c) - ordineValori.indexOf(b.c))
+      .map(c => c.c)
+      .join(" ");
+    const classeColore = (s === "♥" || s === "♦") ? "seme rosso" : "seme";
+    html += `<tr><td class="${classeColore}">${s}</td><td class="carte">${carteSeme || "—"}</td></tr>`;
+  });
+  html += "</table>";
+  if (mostraPunti) {
+    html += `<div class="punti-badge">${mano.punti} punti</div>`;
+  }
+  return html;
+}
+
+function aggiornaPulsantiera() {
+  const idxAp = ordineLicite.indexOf(aperturaCorrente);
+  document.querySelectorAll(".btn-bid").forEach(btn => {
+    const bid = btn.getAttribute("data-bid");
+    if (quizRisolto) {
+      btn.disabled = true;
+    } else if (bid === "PASS") {
+      btn.disabled = false;
+    } else {
+      btn.disabled = ordineLicite.indexOf(bid) <= idxAp;
+    }
+  });
+}
+
+function cambiaFiltro(filtro) {
+  filtroApertura = filtro;
+  document.querySelectorAll(".modalita button").forEach(b => b.classList.remove("attiva"));
+  document.getElementById(`btn-${filtro}`).classList.add("attiva");
+  nuovaMano();
+}
+
+function scegliRisposta(scelta) {
+  if (quizRisolto) return;
+
+  const attesa = calcolaRispostaLezione9(aperturaCorrente, manoUtente);
+  if (!attesa.valide.includes(scelta)) {
+    const gif = gifNegative[Math.floor(Math.random() * gifNegative.length)];
+    document.getElementById("risultato").innerHTML = `
+      <div class="spiegazione errore">
+        <strong>Riprova ❌</strong><br>
+        Questa risposta non corrisponde alle regole della Lezione 9.
+      </div>
+      <img src="${gif}" class="feedback-img" alt="Riprova">
+    `;
+    return;
+  }
+
+  quizRisolto = true;
+  aggiornaPulsantiera();
+
+  // Mostra i punti e la mano del compagno
+  document.getElementById("tua-mano").innerHTML = renderManoHTML(manoUtente, true);
+  document.getElementById("mano-compagno").innerHTML = renderManoHTML(manoCompagno, true);
+  document.getElementById("box-compagno").style.display = "block";
+
+  const gif = gifPositive[Math.floor(Math.random() * gifPositive.length)];
+  document.getElementById("risultato").innerHTML = `
+    <div class="spiegazione">
+      <strong>Corretto! 👍 (${formattaBid(scelta)})</strong><br>
+      ${attesa.spiegazione}
+    </div>
+    <img src="${gif}" class="feedback-img" alt="Ottimo!">
+  `;
+}
+
+function nuovaMano() {
+  const { ap, risp, apertura } = generaMani();
+  manoCompagno = ap;
+  manoUtente = risp;
+  aperturaCorrente = apertura;
+  quizRisolto = false;
+
+  document.getElementById("apertura-banner").innerHTML =
+    `Il Compagno apre di ${formattaBid(aperturaCorrente)}`;
+  document.getElementById("tua-mano").innerHTML = renderManoHTML(manoUtente, false);
+  document.getElementById("box-compagno").style.display = "none";
+  document.getElementById("risultato").innerHTML = "";
+
+  aggiornaPulsantiera();
+}
+
+nuovaMano();
+</script>
+</body>
+</html>

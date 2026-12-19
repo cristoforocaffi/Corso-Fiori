@@ -87,12 +87,68 @@
   from { opacity: 0; transform: scale(0.8); }
   to { opacity: 1; transform: scale(1); }
 }
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.nav a.active {
+  background: #f4d03f;
+  color: #1a1a1a;
+}
+
+.btn-teoria {
+  display: inline-block;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.btn-teoria:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
 </style>
 </head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <body>
 <div class="container">
+<nav class="nav">
+  <a href="index.html" class="active">Aperture</a>
+  <a href="sviluppi-nt.html">Sviluppi 1NT / 2NT</a>
+  <a href="risposte-colore.html">Risposte 1 a colore</a>
+  <a href="lezione10.html">2ª dich. Apertore</a>
+  <a href="lezione10-rispondente.html">2ª dich. Rispondente</a>
+  <a href="lezione11.html">Lez. 11: Intervento</a>
+  <a href="lezione12.html">Lez. 12: Dopo Intervento</a>
+  <a href="teoria.html">Teoria</a>
+</nav>
 <h1>Come apri?</h1>
+<div><a class="btn-teoria" href="teoria.html#aperture">📖 Riassunto Teoria: Aperture</a></div>
 
 <div id="mano"></div>
 
@@ -250,21 +306,25 @@ function mostraMano(mano, punti) {
 const feedbackPositivi = ["Bravo! 🎉", "Corretto! 👍", "Ottimo! 😄",];
 const feedbackNegativi = ["Sbagliato 😅", "Riprova! ❌", "Nope 😬"];
 const gifPositive = [
-  "gif/very_good.gif",
-  "gif/very_good_2.gif",
-  "gif/obama.gif",
-  "gif/einstein.gif",
-  "gif/scimmia.gif",
-  "gif/frank_j.gif"
+  "gif/positive/einstein.gif",
+  "gif/positive/frank_j.gif",
+  "gif/positive/homer.gif",
+  "gif/positive/obama.gif",
+  "gif/positive/scimmia.gif",
+  "gif/positive/spongi.gif",
+  "gif/positive/very_good.gif",
+  "gif/positive/very_good_2.gif"
 ];
 
 const gifNegative = [
-  "gif/gif_pinguino.gif",
-  "gif/no.gif",
-  "gif/tom_jerry.gif",
-  "gif/pappagallo_no.gif",
-  "gif/whiskyno.gif",
-  "gif/theoffice_no.gif"
+  "gif/negative/gif_pinguino.gif",
+  "gif/negative/nero_no.gif",
+  "gif/negative/no.gif",
+  "gif/negative/pappagallo_no.gif",
+  "gif/negative/theoffice_no.gif",
+  "gif/negative/tom_jerry.gif",
+  "gif/negative/uccello_no.gif",
+  "gif/negative/whiskyno.gif"
 ];
 
 function risposta(scelta) {

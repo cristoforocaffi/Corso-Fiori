@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sviluppi 1NT e 2NT - Corso Fiori</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #0b5d2a, #063d1a);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 12px 40px;
+    box-sizing: border-box;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+  }
+
+  .nav a:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .nav a.active {
+    background: #f4d03f;
+    color: #1a1a1a;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin: 8px 0 14px;
+  }
+
+  .modalita {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .modalita button {
+    margin: 0;
+    padding: 9px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .modalita button:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .modalita button.attiva {
+    background: #f4d03f;
+    color: #1a1a1a;
+    border-color: #f4d03f;
+  }
+
+  .tavolo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .box-mano {
+    background: white;
+    color: black;
+    padding: 16px 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.45);
+    min-width: 220px;
+  }
+
+  .box-mano h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #0b5d2a;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 6px;
+  }
+
+  .punti-badge {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #555;
+    font-weight: bold;
+  }
+
+  .mano {
+    margin: 0 auto;
+    font-size: 19px;
+    border-collapse: collapse;
+  }
+
+  .mano td {
+    padding: 3px 6px;
+  }
+
+  .seme {
+    width: 26px;
+    text-align: right;
+    font-weight: bold;
+  }
+
+  .rosso {
+    color: #c0392b;
+  }
+
+  .carte {
+    text-align: left;
+    font-family: monospace;
+    letter-spacing: 1px;
+  }
+
+  .box-asta {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1a1a1a;
+    padding: 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.45);
+    min-width: 220px;
+  }
+
+  .box-asta h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #0b5d2a;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 6px;
+  }
+
+  .tabella-asta {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+
+  .tabella-asta th {
+    padding: 4px 10px;
+    border-bottom: 2px solid #ccc;
+    font-size: 13px;
+    color: #555;
+  }
+
+  .tabella-asta td {
+    padding: 5px 10px;
+    font-weight: bold;
+  }
+
+  .licita-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #eef4ef;
+  }
+
+  .licita-turno {
+    color: #0b5d2a;
+    font-style: italic;
+    font-weight: normal;
+  }
+
+  .bottoni-licita {
+    background: rgba(0, 0, 0, 0.22);
+    padding: 14px;
+    border-radius: 12px;
+    margin: 10px auto 14px;
+  }
+
+  .riga-licita {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .riga-licita:last-child {
+    margin-bottom: 0;
+  }
+
+  .btn-bid {
+    padding: 11px 14px;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #1a1a1a;
+    cursor: pointer;
+    min-width: 56px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .btn-bid:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #f9f9f9;
+  }
+
+  .btn-bid:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .btn-pass {
+    background: #2ecc71;
+    color: #063d1a;
+    min-width: 96px;
+  }
+
+  .btn-pass:hover:not(:disabled) {
+    background: #27ae60;
+    color: white;
+  }
+
+  #risultato {
+    min-height: 44px;
+    margin: 12px 0;
+  }
+
+  .spiegazione {
+    background: rgba(255, 255, 255, 0.96);
+    color: #1a1a1a;
+    border-left: 6px solid #2ecc71;
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: left;
+    margin: 10px auto;
+    max-width: 540px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  }
+
+  .spiegazione.errore {
+    border-left-color: #e74c3c;
+  }
+
+  .spiegazione.fine {
+    border-left-color: #f4d03f;
+  }
+
+  .spiegazione-titolo {
+    font-weight: bold;
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+
+  .feedback-img {
+    margin-top: 10px;
+    width: 120px;
+    border-radius: 10px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .btn-nuova {
+    margin-top: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background: #f4d03f;
+    color: #1a1a1a;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  }
+
+  .btn-nuova:hover {
+    background: #f7dc6f;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="nav">
+    <a href="index.html">Aperture</a>
+    <a href="sviluppi-nt.html" class="active">Sviluppi 1NT / 2NT</a>
+    <a href="risposte-colore.html">Risposte 1 a colore</a>
+    <a href="lezione10.html">2ª dich. Apertore</a>
+    <a href="lezione10-rispondente.html">2ª dich. Rispondente</a>
+    <a href="lezione11.html">Lez. 11: Intervento</a>
+    <a href="lezione12.html">Lez. 12: Dopo Intervento</a>
+    <a href="teoria.html">Teoria</a>
+  </nav>
+
+  <h1>Sviluppi di 1NT e 2NT</h1>
+  <div style="margin-bottom:14px;"><a href="teoria.html#sviluppi-nt" style="display:inline-block;text-decoration:none;background:rgba(255,255,255,0.16);color:white;border:1px solid rgba(255,255,255,0.35);padding:6px 14px;border-radius:8px;font-size:13px;font-weight:bold;">📖 Riassunto Teoria: Lezione 8 (1NT / 2NT)</a></div>
+
+  <div class="modalita">
+    <button id="btn-io-1NT" class="attiva" onclick="cambiaModalita('1NT', 'io')">Apro 1NT</button>
+    <button id="btn-x-1NT" onclick="cambiaModalita('1NT', 'x')">Rispondo su 1NT</button>
+    <button id="btn-io-2NT" onclick="cambiaModalita('2NT', 'io')">Apro 2NT</button>
+    <button id="btn-x-2NT" onclick="cambiaModalita('2NT', 'x')">Rispondo su 2NT</button>
+  </div>
+
+  <div class="tavolo">
+    <div class="box-mano">
+      <h3 id="titolo-tua-mano">La tua mano</h3>
+      <div id="tua-mano"></div>
+    </div>
+
+    <div class="box-asta">
+      <h3>Dichiarazione</h3>
+      <div id="asta"></div>
+    </div>
+
+    <div class="box-mano" id="box-mano-x" style="display:none;">
+      <h3 id="titolo-mano-x">Mano di Compagno</h3>
+      <div id="mano-x"></div>
+    </div>
+  </div>
+
+  <div class="bottoni-licita" id="pulsantiera">
+    <div class="riga-licita">
+      <button class="btn-bid" data-bid="2C" onclick="scegliLicita('2C')">2♣</button>
+      <button class="btn-bid" data-bid="2D" onclick="scegliLicita('2D')">2<span class="rosso">♦</span></button>
+      <button class="btn-bid" data-bid="2H" onclick="scegliLicita('2H')">2<span class="rosso">♥</span></button>
+      <button class="btn-bid" data-bid="2S" onclick="scegliLicita('2S')">2♠</button>
+      <button class="btn-bid" data-bid="2NT" onclick="scegliLicita('2NT')">2NT</button>
+    </div>
+    <div class="riga-licita">
+      <button class="btn-bid" data-bid="3C" onclick="scegliLicita('3C')">3♣</button>
+      <button class="btn-bid" data-bid="3D" onclick="scegliLicita('3D')">3<span class="rosso">♦</span></button>
+      <button class="btn-bid" data-bid="3H" onclick="scegliLicita('3H')">3<span class="rosso">♥</span></button>
+      <button class="btn-bid" data-bid="3S" onclick="scegliLicita('3S')">3♠</button>
+      <button class="btn-bid" data-bid="3NT" onclick="scegliLicita('3NT')">3NT</button>
+    </div>
+    <div class="riga-licita">
+      <button class="btn-bid" data-bid="4H" onclick="scegliLicita('4H')">4<span class="rosso">♥</span></button>
+      <button class="btn-bid" data-bid="4S" onclick="scegliLicita('4S')">4♠</button>
+      <button class="btn-bid btn-pass" data-bid="PASS" onclick="scegliLicita('PASS')">Passo</button>
+    </div>
+  </div>
+
+  <div id="risultato"></div>
+
+  <button class="btn-nuova" onclick="nuovaMano()">Nuova mano</button>
+</div>
+
+<script>
+const semi = ["♠", "♥", "♦", "♣"];
+const valori = [
+  {c:"A", p:4}, {c:"K", p:3}, {c:"Q", p:2}, {c:"J", p:1},
+  {c:"10", p:0}, {c:"9", p:0}, {c:"8", p:0},
+  {c:"7", p:0}, {c:"6", p:0}, {c:"5", p:0},
+  {c:"4", p:0}, {c:"3", p:0}, {c:"2", p:0}
+];
+const ordineValori = ["A","K","Q","J","10","9","8","7","6","5","4","3","2"];
+const ordineLicite = [
+  "1NT", "2C", "2D", "2H", "2S", "2NT",
+  "3C", "3D", "3H", "3S", "3NT",
+  "4C", "4D", "4H", "4S", "4NT"
+];
+
+const gifPositive = [
+  "gif/positive/einstein.gif", "gif/positive/frank_j.gif", "gif/positive/homer.gif",
+  "gif/positive/obama.gif", "gif/positive/scimmia.gif", "gif/positive/spongi.gif",
+  "gif/positive/very_good.gif", "gif/positive/very_good_2.gif"
+];
+const gifNegative = [
+  "gif/negative/gif_pinguino.gif", "gif/negative/nero_no.gif", "gif/negative/no.gif",
+  "gif/negative/pappagallo_no.gif", "gif/negative/theoffice_no.gif", "gif/negative/tom_jerry.gif",
+  "gif/negative/uccello_no.gif", "gif/negative/whiskyno.gif"
+];
+
+let aperturaCorrente = "1NT"; // "1NT" | "2NT"
+let chiApre = "io";           // "io" | "x"
+
+let manoApertore = null;
+let manoRispondente = null;
+let asta = []; // array di { chi: "io"|"x", ruolo: "apertore"|"rispondente", bid: string }
+let astaFinita = false;
+
+function creaMazzo() {
+  const mazzo = [];
+  semi.forEach(s => {
+    valori.forEach(v => mazzo.push({...v, seme: s}));
+  });
+  for (let i = mazzo.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [mazzo[i], mazzo[j]] = [mazzo[j], mazzo[i]];
+  }
+  return mazzo;
+}
+
+function analizzaMano(carte) {
+  const punti = carte.reduce((tot, c) => tot + c.p, 0);
+  const conti = {
+    "♠": carte.filter(c => c.seme === "♠").length,
+    "♥": carte.filter(c => c.seme === "♥").length,
+    "♦": carte.filter(c => c.seme === "♦").length,
+    "♣": carte.filter(c => c.seme === "♣").length
+  };
+  const dist = Object.values(conti).sort((a, b) => b - a);
+  const bilanciata =
+    (dist[0] === 4 && dist[1] === 3 && dist[2] === 3 && dist[3] === 3) ||
+    (dist[0] === 4 && dist[1] === 4 && dist[2] === 3 && dist[3] === 2) ||
+    (dist[0] === 5 && dist[1] === 3 && dist[2] === 3 && dist[3] === 2);
+
+  return { carte, punti, conti, dist, bilanciata };
+}
+
+function manoRispondenteValida(r, apertura) {
+  // Filtro sulle mani del rispondente per restare nel programma della Lezione 8
+  const lunghi = Object.values(r.conti).filter(n => n >= 5).length;
+  if (lunghi > 1) return false; // evita bicolori 5-5 / 6-5 non trattate
+  if (r.dist[0] > 7) return false; // evita colori estremi 8+ carte
+
+  if (apertura === "1NT") {
+    if (r.punti > 15) return false; // evita zona slam (16+)
+    // Evita 6+ carte in un minore con 8+ punti (non trattato nella lezione 8)
+    if (r.punti >= 8 && (r.conti["♣"] >= 6 || r.conti["♦"] >= 6)) return false;
+    // Evita 5+ fiori con 0-7 punti senza altro seme (per non confondere con 2♣ Stayman)
+    if (r.punti <= 7 && r.conti["♣"] >= 6) return false;
+  } else {
+    if (r.punti > 11) return false; // evita zona slam su 2NT (12+)
+    if (r.punti >= 4 && r.conti["♣"] >= 6) return false;
+  }
+  return true;
+}
+
+function generaMani() {
+  const minAp = aperturaCorrente === "1NT" ? 15 : 21;
+  const maxAp = aperturaCorrente === "1NT" ? 17 : 23;
+
+  while (true) {
+    const mazzo = creaMazzo();
+    const ap = analizzaMano(mazzo.slice(0, 13));
+    if (!ap.bilanciata || ap.punti < minAp || ap.punti > maxAp) continue;
+
+    const risp = analizzaMano(mazzo.slice(13, 26));
+    if (!manoRispondenteValida(risp, aperturaCorrente)) continue;
+
+    // Se apre l'utente, evitiamo che il compagno passi subito su 1NT/2NT
+    // così l'utente ha sempre almeno una decisione da prendere.
+    if (chiApre === "io") {
+      const primaRisp = calcolaRisposta([aperturaCorrente], "rispondente", ap, risp);
+      if (primaRisp.valide.includes("PASS")) continue;
+    }
+
+    return { ap, risp };
+  }
+}
+
+function formattaBid(bid) {
+  if (bid === "PASS") return "Passo";
+  return bid
+    .replace("C", "♣")
+    .replace("D", "<span class='rosso'>♦</span>")
+    .replace("H", "<span class='rosso'>♥</span>")
+    .replace("S", "♠");
+}
+
+function formattaBidTesto(bid) {
+  if (bid === "PASS") return "Passo";
+  return bid.replace("C", "♣").replace("D", "♦").replace("H", "♥").replace("S", "♠");
+}
+
+/**
+ * Motore dichiarativo fedele alla Lezione 8 (1NT e 2NT senza transfer).
+ * Restituisce { valide: [...], preferita: string, spiegazione: string }
+ */
+function calcolaRisposta(sequenza, ruoloDiTurno, ap, risp) {
+  const pR = risp.punti;
+  const sR = risp.conti["♠"];
+  const hR = risp.conti["♥"];
+  const dR = risp.conti["♦"];
+
+  const pA = ap.punti;
+  const sA = ap.conti["♠"];
+  const hA = ap.conti["♥"];
+
+  // ======================== APERTURA 1NT ========================
+  if (sequenza[0] === "1NT") {
+    // Turno 1 del Rispondente: dopo [1NT]
+    if (sequenza.length === 1 && ruoloDiTurno === "rispondente") {
+      if (pR <= 7) {
+        if (sR >= 5) {
+          return {
+            valide: ["2S"],
+            preferita: "2S",
+            spiegazione: "Parziale minimo a colore (0–7 punti, 5+ carte di ♠): dichiarazione conclusiva, l'apertore deve passare."
+          };
+        }
+        if (hR >= 5) {
+          return {
+            valide: ["2H"],
+            preferita: "2H",
+            spiegazione: "Parziale minimo a colore (0–7 punti, 5+ carte di ♥): dichiarazione conclusiva, l'apertore deve passare."
+          };
+        }
+        if (dR >= 6) {
+          return {
+            valide: ["2D"],
+            preferita: "2D",
+            spiegazione: "Parziale minimo a colore (0–7 punti, 6+ carte di ♦): dichiarazione conclusiva, l'apertore deve passare."
+          };
+        }
+        return {
+          valide: ["PASS"],
+          preferita: "PASS",
+          spiegazione: "Con 0–7 punti e nessun colore lungo giocabile a livello 2, la manche è irraggiungibile: 1NT è il miglior contratto."
+        };
+      }
+
+      if (pR >= 8 && pR <= 9) {
+        if (sR >= 6) {
+          return {
+            valide: ["3S"],
+            preferita: "3S",
+            spiegazione: "Parziale invitante a colore (8–9 punti, 6+ carte di ♠): fit garantito. L'apertore passa con il minimo o rialza a 4♠ con il massimo."
+          };
+        }
+        if (hR >= 6) {
+          return {
+            valide: ["3H"],
+            preferita: "3H",
+            spiegazione: "Parziale invitante a colore (8–9 punti, 6+ carte di ♥): fit garantito. L'apertore passa con il minimo o rialza a 4♥ con il massimo."
+          };
+        }
+        if (sR >= 4 || hR >= 4) {
+          return {
+            valide: ["2C"],
+            preferita: "2C",
+            spiegazione: "Stayman: 8+ punti e 4 o 5 carte in un nobile. Chiede all'apertore le sue quarte nobili."
+          };
+        }
+        return {
+          valide: ["2NT"],
+          preferita: "2NT",
+          spiegazione: "Invito a manche a Senza (8–9 punti, senza quarte o quinte nobili): l'apertore passa con 15, dichiara 3NT con 17 (con 16 vanno bene entrambi)."
+        };
+      }
+
+      // 10-15 punti
+      if (sR >= 6) {
+        return {
+          valide: ["4S"],
+          preferita: "4S",
+          spiegazione: "Manche diretta (10–15 punti, 6+ carte di ♠): il fit è sicuro (almeno 8 carte) e i punti bastano. Dichiarazione conclusiva."
+        };
+      }
+      if (hR >= 6) {
+        return {
+          valide: ["4H"],
+          preferita: "4H",
+          spiegazione: "Manche diretta (10–15 punti, 6+ carte di ♥): il fit è sicuro (almeno 8 carte) e i punti bastano. Dichiarazione conclusiva."
+        };
+      }
+      if (sR >= 4 || hR >= 4) {
+        return {
+          valide: ["2C"],
+          preferita: "2C",
+          spiegazione: "Stayman: 8+ punti e 4 o 5 carte in un nobile. Chiede all'apertore le sue quarte nobili."
+        };
+      }
+      return {
+        valide: ["3NT"],
+        preferita: "3NT",
+        spiegazione: "Manche a Senza (10–15 punti, senza quarte o quinte nobili): i punti bastano e un fit nobile è improbabile. Dichiarazione conclusiva."
+      };
+    }
+
+    // Turno 2 dell'Apertore: dopo [1NT, risp1]
+    if (sequenza.length === 2 && ruoloDiTurno === "apertore") {
+      const b1 = sequenza[1];
+      if (["2D", "2H", "2S"].includes(b1)) {
+        return {
+          valide: ["PASS"],
+          preferita: "PASS",
+          spiegazione: `Le risposte di parziale minimo (${formattaBidTesto(b1)}) sono conclusive: l'apertore deve passare.`
+        };
+      }
+      if (["3NT", "4H", "4S"].includes(b1)) {
+        return {
+          valide: ["PASS"],
+          preferita: "PASS",
+          spiegazione: `La manche (${formattaBidTesto(b1)}) è una dichiarazione conclusiva: il Capitano ha già scelto il contratto finale.`
+        };
+      }
+      if (b1 === "2NT") {
+        if (pA === 15) {
+          return {
+            valide: ["PASS"],
+            preferita: "PASS",
+            spiegazione: "Con il minimo dell'apertura (15 punti) si rifiuta l'invito a 2NT dicendo Passo."
+          };
+        }
+        if (pA === 16) {
+          return {
+            valide: ["PASS", "3NT"],
+            preferita: "PASS",
+            spiegazione: "Con 16 punti sull'invito a 2NT sono accettabili sia Passo che il rialzo a 3NT."
+          };
+        }
+        return {
+          valide: ["3NT"],
+          preferita: "3NT",
+          spiegazione: "Con il massimo (17 punti) si accetta l'invito e si dichiara 3NT."
+        };
+      }
+      if (b1 === "3H" || b1 === "3S") {
+        const manche = b1 === "3H" ? "4H" : "4S";
+        if (pA === 15) {
+          return {
+            valide: ["PASS"],
+            preferita: "PASS",
+            spiegazione: `Con il minimo (15 punti) si rifiuta l'invito a ${formattaBidTesto(b1)} dicendo Passo.`
+          };
+        }
+        if (pA === 16) {
+          return {
+            valide: ["PASS", manche],
+            preferita: "PASS",
+            spiegazione: `Con 16 punti sull'invito a ${formattaBidTesto(b1)} sono accettabili sia Passo che ${formattaBidTesto(manche)}.`
+          };
+        }
+        return {
+          valide: [manche],
+          preferita: manche,
+          spiegazione: `Con il massimo (17 punti) si accetta l'invito e si rialza a ${formattaBidTesto(manche)}.`
+        };
+      }
+      if (b1 === "2C") {
+        if (hA >= 4 && sA >= 4) {
+          return {
+            valide: ["2NT"],
+            preferita: "2NT",
+            spiegazione: "Risposta alla Stayman: 2NT indica 4 carte di ♥ e 4 carte di ♠."
+          };
+        }
+        if (hA >= 4) {
+          return {
+            valide: ["2H"],
+            preferita: "2H",
+            spiegazione: "Risposta alla Stayman: 2♥ indica 4 carte di ♥ (e meno di 4 carte di ♠)."
+          };
+        }
+        if (sA >= 4) {
+          return {
+            valide: ["2S"],
+            preferita: "2S",
+            spiegazione: "Risposta alla Stayman: 2♠ indica 4 carte di ♠ (e meno di 4 carte di ♥)."
+          };
+        }
+        return {
+          valide: ["2D"],
+          preferita: "2D",
+          spiegazione: "Risposta alla Stayman: 2♦ indica che non hai né 4 carte di ♥ né 4 carte di ♠."
+        };
+      }
+    }
+
+    // Turno 3 del Rispondente dopo Stayman: [1NT, 2C, ap2]
+    if (sequenza.length === 3 && ruoloDiTurno === "rispondente" && sequenza[1] === "2C") {
+      const ap2 = sequenza[2];
+
+      // Verifica fit 4-4
+      const fitH = (ap2 === "2H" || ap2 === "2NT") && hR >= 4;
+      const fitS = (ap2 === "2S" || ap2 === "2NT") && sR >= 4;
+
+      if (fitH && fitS) {
+        const inv = sR >= hR ? "3S" : "3H";
+        const man = sR >= hR ? "4S" : "4H";
+        if (pR <= 9) {
+          return {
+            valide: ["3H", "3S"],
+            preferita: inv,
+            spiegazione: "Fit 4–4 trovato con 8–9 punti: si invita a manche a livello 3 nel nobile."
+          };
+        }
+        return {
+          valide: ["4H", "4S"],
+          preferita: man,
+          spiegazione: "Fit 4–4 trovato con 10+ punti: si dichiara direttamente la manche a colore (conclusivo)."
+        };
+      }
+      if (fitH) {
+        if (pR <= 9) {
+          return {
+            valide: ["3H"],
+            preferita: "3H",
+            spiegazione: "Fit 4–4 trovato a ♥ con 8–9 punti: si invita a manche con 3♥."
+          };
+        }
+        return {
+          valide: ["4H"],
+          preferita: "4H",
+          spiegazione: "Fit 4–4 trovato a ♥ con 10+ punti: si dichiara direttamente 4♥ (conclusivo)."
+        };
+      }
+      if (fitS) {
+        if (pR <= 9) {
+          return {
+            valide: ["3S"],
+            preferita: "3S",
+            spiegazione: "Fit 4–4 trovato a ♠ con 8–9 punti: si invita a manche con 3♠."
+          };
+        }
+        return {
+          valide: ["4S"],
+          preferita: "4S",
+          spiegazione: "Fit 4–4 trovato a ♠ con 10+ punti: si dichiara direttamente 4♠ (conclusivo)."
+        };
+      }
+
+      // Nessun fit 4-4: controlla eventuale quinta nobile per cercare fit 5-3
+      if (ap2 === "2D") {
+        if (sR === 5) {
+          return {
+            valide: ["2S"],
+            preferita: "2S",
+            spiegazione: "Fit 4–4 non trovato, ma hai 5 carte di ♠: dichiari 2♠ per cercare l'eventuale fit 5–3."
+          };
+        }
+        if (hR === 5) {
+          return {
+            valide: ["2H"],
+            preferita: "2H",
+            spiegazione: "Fit 4–4 non trovato, ma hai 5 carte di ♥: dichiari 2♥ per cercare l'eventuale fit 5–3."
+          };
+        }
+      }
+      if (ap2 === "2H" && sR === 5) {
+        return {
+          valide: ["2S"],
+          preferita: "2S",
+          spiegazione: "Nessun fit a ♥, ma hai 5 carte di ♠: dichiari 2♠ per cercare l'eventuale fit 5–3."
+        };
+      }
+      if (ap2 === "2S" && hR === 5 && pR >= 10) {
+        return {
+          valide: ["3H"],
+          preferita: "3H",
+          spiegazione: "Nessun fit a ♠, ma hai 5 carte di ♥ e forza di manche (10+ punti): dichiari 3♥ per cercare il fit 5–3."
+        };
+      }
+
+      // Ripiego a NT
+      if (pR <= 9) {
+        return {
+          valide: ["2NT"],
+          preferita: "2NT",
+          spiegazione: "Nessun fit nobile trovato: con 8–9 punti si invita a manche con 2NT."
+        };
+      }
+      return {
+        valide: ["3NT"],
+        preferita: "3NT",
+        spiegazione: "Nessun fit nobile trovato: con 10–15 punti si chiude a 3NT (conclusivo)."
+      };
+    }
+
+    // Turno 4 dell'Apertore dopo [1NT, 2C, ap2, risp2]
+    if (sequenza.length === 4 && ruoloDiTurno === "apertore" && sequenza[1] === "2C") {
+      const ap2 = sequenza[2];
+      const risp2 = sequenza[3];
+
+      if (["3NT", "4H", "4S"].includes(risp2)) {
+        return {
+          valide: ["PASS"],
+          preferita: "PASS",
+          spiegazione: `La dichiarazione di ${formattaBidTesto(risp2)} è conclusiva: l'apertore passa.`
+        };
+      }
+
+      if (risp2 === "2NT") {
+        if (pA === 15) {
+          return {
+            valide: ["PASS"],
+            preferita: "PASS",
+            spiegazione: "Con il minimo (15 punti) si rifiuta l'invito a 2NT dicendo Passo."
+          };
+        }
+        if (pA === 16) {
+          return {
+            valide: ["PASS", "3NT"],
+            preferita: "PASS",
+            spiegazione: "Con 16 punti sull'invito a 2NT sono accettabili sia Passo che 3NT."
+          };
+        }
+        return {
+          valide: ["3NT"],
+          preferita: "3NT",
+          spiegazione: "Con il massimo (17 punti) si accetta l'invito e si dichiara 3NT."
+        };
+      }
+
+      // Invito 3H/3S dopo fit 4-4 trovato (8-9 punti del rispondente)
+      if ((risp2 === "3H" && (ap2 === "2H" || ap2 === "2NT")) ||
+          (risp2 === "3S" && (ap2 === "2S" || ap2 === "2NT"))) {
+        const manche = risp2 === "3H" ? "4H" : "4S";
+        if (pA === 15) {
+          return {
+            valide: ["PASS"],
+            preferita: "PASS",
+            spiegazione: `Con il minimo (15 punti) si rifiuta l'invito a ${formattaBidTesto(risp2)} dicendo Passo.`
+          };
+        }
+        if (pA === 16) {
+          return {
+            valide: ["PASS", manche],
+            preferita: "PASS",
+            spiegazione: `Con 16 punti sull'invito a ${formattaBidTesto(risp2)} sono accettabili sia Passo che ${formattaBidTesto(manche)}.`
+          };
+        }
+        return {
+          valide: [manche],
+          preferita: manche,
+          spiegazione: `Con il massimo (17 punti) si accetta l'invito e si rialza a ${formattaBidTesto(manche)}.`
+        };
+      }
+
+      // Ricerca fit 5-3: risp2 è 2H, 2S, oppure 3H dopo 2S
+      if (risp2 === "3H" && ap2 === "2S") {
+        if (hA >= 3) {
+          return {
+            valide: ["4H"],
+            preferita: "4H",
+            spiegazione: "Hai 3 carte di ♥: il fit 5–3 è trovato e il compagno ha forza di manche, quindi rialzi a 4♥."
+          };
+        }
+        return {
+          valide: ["3NT"],
+          preferita: "3NT",
+          spiegazione: "Hai solo 2 carte di ♥: nessun fit, quindi riporti a 3NT."
+        };
+      }
+
+      if (risp2 === "2H" || risp2 === "2S") {
+        const seme = risp2 === "2H" ? "♥" : "♠";
+        const carteSeme = risp2 === "2H" ? hA : sA;
+        const appoggio3 = risp2 === "2H" ? "3H" : "3S";
+        const appoggio4 = risp2 === "2H" ? "4H" : "4S";
+
+        if (carteSeme >= 3) {
+          if (pA === 17) {
+            return {
+              valide: [appoggio4, appoggio3],
+              preferita: appoggio4,
+              spiegazione: `Hai 3 carte di ${seme} (fit 5–3!) e il massimo (17 punti): puoi chiudere a ${formattaBidTesto(appoggio4)} (o invitare a ${formattaBidTesto(appoggio3)}).`
+            };
+          }
+          return {
+            valide: [appoggio3],
+            preferita: appoggio3,
+            spiegazione: `Hai 3 carte di ${seme} (fit 5–3 trovato!): appoggi a ${formattaBidTesto(appoggio3)}.`
+          };
+        }
+        return {
+          valide: ["2NT"],
+          preferita: "2NT",
+          spiegazione: `Hai solo 2 carte di ${seme}: nessun fit 5–3, ripieghi a 2NT.`
+        };
+      }
+    }
+
+    // Turno 5 del Rispondente dopo la ricerca del fit 5-3: [1NT, 2C, ap2, risp2, ap3]
+    if (sequenza.length === 5 && ruoloDiTurno === "rispondente") {
+      const ap3 = sequenza[4];
+      if (["3NT", "4H", "4S"].includes(ap3)) {
+        return {
+          valide: ["PASS"],
+          preferita: "PASS",
+          spiegazione: `L'apertore ha dichiarato ${formattaBidTesto(ap3)}: il contratto è deciso, si dice Passo.`
+        };
+      }
+      if (ap3 === "2NT") {
+        if (pR <= 9) {
+          return {
+            valide: ["PASS"],
+            preferita: "PASS",
+            spiegazione: "L'apertore non ha 3 carte di appoggio; con 8–9 punti ci si ferma a 2NT."
+          };
+        }
+        return {
+          valide: ["3NT"],
+          preferita: "3NT",
+          spiegazione: "L'apertore non ha 3 carte di appoggio; con 10+ punti si chiude a 3NT."
+        };
+      }
+      if (ap3 === "3H" || ap3 === "3S") {
+        const manche = ap3 === "3H" ? "4H" : "4S";
+        if (pR <= 9) {
+          return {
+            valide: ["PASS"],
+            preferita: "PASS",
+            spiegazione: `Fit 5–3 trovato, ma l'apertore non ha mostrato il massimo e tu hai 8–9 punti: ci si ferma a ${formattaBidTesto(ap3)}.`
+          };
+        }
+        return {
+          valide: [manche],
+          preferita: manche,
+          spiegazione: `Fit 5–3 trovato e forza di manche (10+ punti): si chiude a ${formattaBidTesto(manche)}.`
+        };
+      }
+    }
+  }
+
+  // ======================== APERTURA 2NT ========================
+  if (sequenza[0] === "2NT") {
+    // Turno 1 del Rispondente: dopo [2NT]
+    if (sequenza.length === 1 && ruoloDiTurno === "rispondente") {
+      if (pR <= 3) {
+        return {
+          valide: ["PASS"],
+          preferita: "PASS",
+          spiegazione: "Con 0–3 punti su 2NT (21–23) la manche è irraggiungibile: si passa."
+        };
+      }
+      if (sR >= 6) {
+        return {
+          valide: ["4S"],
+          preferita: "4S",
+          spiegazione: "Manche diretta (4+ punti, 6+ carte di ♠): fit sicuro, dichiarazione conclusiva."
+        };
+      }
+      if (hR >= 6) {
+        return {
+          valide: ["4H"],
+          preferita: "4H",
+          spiegazione: "Manche diretta (4+ punti, 6+ carte di ♥): fit sicuro, dichiarazione conclusiva."
+        };
+      }
+      if (sR === 4 || hR === 4) {
+        // Se ha anche 5 nell'altro nobile, accettiamo sia 3C (Stayman) che il 3 nobile
+        if (sR === 5) {
+          return {
+            valide: ["3C", "3S"],
+            preferita: "3C",
+            spiegazione: "Con 4+ punti, 4 carte di ♥ e 5 di ♠ puoi usare la Stayman 3♣ per cercare il fit 4–4 (oppure dichiarare 3♠)."
+          };
+        }
+        if (hR === 5) {
+          return {
+            valide: ["3C", "3H"],
+            preferita: "3C",
+            spiegazione: "Con 4+ punti, 4 carte di ♠ e 5 di ♥ puoi usare la Stayman 3♣ per cercare il fit 4–4 (oppure dichiarare 3♥)."
+          };
+        }
+        return {
+          valide: ["3C"],
+          preferita: "3C",
+          spiegazione: "Stayman su 2NT: 4+ punti e almeno una quarta nobile. Chiede le quarte maggiori all'apertore."
+        };
+      }
+      if (sR === 5) {
+        return {
+          valide: ["3S"],
+          preferita: "3S",
+          spiegazione: "3♠ mostra 5+ carte di ♠ e forza almeno di manche: l'apertore appoggia a 4♠ con 3 carte, altrimenti riporta a 3NT."
+        };
+      }
+      if (hR === 5) {
+        return {
+          valide: ["3H"],
+          preferita: "3H",
+          spiegazione: "3♥ mostra 5+ carte di ♥ e forza almeno di manche: l'apertore appoggia a 4♥ con 3 carte, altrimenti riporta a 3NT."
+        };
+      }
+      if (dR >= 5) {
+        return {
+          valide: ["3D", "3NT"],
+          preferita: "3D",
+          spiegazione: "3♦ mostra 5+ carte di ♦ e forza almeno di manche (l'apertore non può passare); in alternativa 3NT."
+        };
+      }
+      return {
+        valide: ["3NT"],
+        preferita: "3NT",
+        spiegazione: "Manche a Senza (4+ punti, senza quarte o quinte nobili): dichiarazione conclusiva."
+      };
+    }
+
+    // Turno 2 dell'Apertore: dopo [2NT, risp1]
+    if (sequenza.length === 2 && ruoloDiTurno === "apertore") {
+      const b1 = sequenza[1];
+      if (["3NT", "4H", "4S"].includes(b1)) {
+        return {
+          valide: ["PASS"],
+          preferita: "PASS",
+          spiegazione: `La manche (${formattaBidTesto(b1)}) è conclusiva: l'apertore passa.`
+        };
+      }
+      if (b1 === "3C") {
+        if (hA >= 4 && sA >= 4) {
+          return {
+            valide: ["3NT"],
+            preferita: "3NT",
+            spiegazione: "Risposta alla Stayman su 2NT: 3NT indica 4 carte di ♥ e 4 carte di ♠."
+          };
+        }
+        if (hA >= 4) {
+          return {
+            valide: ["3H"],
+            preferita: "3H",
+            spiegazione: "Risposta alla Stayman su 2NT: 3♥ indica 4 carte di ♥ (e meno di 4 carte di ♠)."
+          };
+        }
+        if (sA >= 4) {
+          return {
+            valide: ["3S"],
+            preferita: "3S",
+            spiegazione: "Risposta alla Stayman su 2NT: 3♠ indica 4 carte di ♠ (e meno di 4 carte di ♥)."
+          };
+        }
+        return {
+          valide: ["3D"],
+          preferita: "3D",
+          spiegazione: "Risposta alla Stayman su 2NT: 3♦ indica che non hai né 4 carte di ♥ né 4 carte di ♠."
+        };
+      }
+      if (b1 === "3S") {
+        if (sA >= 3) {
+          return {
+            valide: ["4S"],
+            preferita: "4S",
+            spiegazione: "Su 3♠ hai almeno 3 carte di ♠ (fit 5–3!): rialzi a manche a 4♠."
+          };
+        }
+        return {
+          valide: ["3NT"],
+          preferita: "3NT",
+          spiegazione: "Su 3♠ hai solo 2 carte di ♠: nessun fit, riporti a 3NT."
+        };
+      }
+      if (b1 === "3H") {
+        if (hA >= 3) {
+          return {
+            valide: ["4H"],
+            preferita: "4H",
+            spiegazione: "Su 3♥ hai almeno 3 carte di ♥ (fit 5–3!): rialzi a manche a 4♥."
+          };
+        }
+        return {
+          valide: ["3NT"],
+          preferita: "3NT",
+          spiegazione: "Su 3♥ hai solo 2 carte di ♥: nessun fit, riporti a 3NT."
+        };
+      }
+      if (b1 === "3D") {
+        return {
+          valide: ["3NT"],
+          preferita: "3NT",
+          spiegazione: "Su 3♦ l'apertore non passa mai: riporti a 3NT."
+        };
+      }
+    }
+
+    // Turno 3 del Rispondente dopo Stayman su 2NT: [2NT, 3C, ap2]
+    if (sequenza.length === 3 && ruoloDiTurno === "rispondente" && sequenza[1] === "3C") {
+      const ap2 = sequenza[2];
+      const fitH = (ap2 === "3H" || ap2 === "3NT") && hR >= 4;
+      const fitS = (ap2 === "3S" || ap2 === "3NT") && sR >= 4;
+
+      if (fitH && fitS) {
+        return {
+          valide: ["4H", "4S"],
+          preferita: sR >= hR ? "4S" : "4H",
+          spiegazione: "Fit 4–4 trovato su 2NT: si dichiara direttamente manche nel nobile."
+        };
+      }
+      if (fitH) {
+        return {
+          valide: ["4H"],
+          preferita: "4H",
+          spiegazione: "Fit 4–4 trovato a ♥ su 2NT: si chiude a 4♥."
+        };
+      }
+      if (fitS) {
+        return {
+          valide: ["4S"],
+          preferita: "4S",
+          spiegazione: "Fit 4–4 trovato a ♠ su 2NT: si chiude a 4♠."
+        };
+      }
+      if (ap2 === "3D" && sR === 5) {
+        return {
+          valide: ["3S"],
+          preferita: "3S",
+          spiegazione: "Nessun fit 4–4, ma hai 5 carte di ♠: dichiari 3♠ per cercare il fit 5–3."
+        };
+      }
+      if (ap2 === "3D" && hR === 5) {
+        return {
+          valide: ["3H"],
+          preferita: "3H",
+          spiegazione: "Nessun fit 4–4, ma hai 5 carte di ♥: dichiari 3♥ per cercare il fit 5–3."
+        };
+      }
+      if (ap2 === "3H" && sR === 5) {
+        return {
+          valide: ["3S"],
+          preferita: "3S",
+          spiegazione: "Nessun fit a ♥, ma hai 5 carte di ♠: dichiari 3♠ per cercare il fit 5–3."
+        };
+      }
+      return {
+        valide: ["3NT"],
+        preferita: "3NT",
+        spiegazione: "Nessun fit nobile trovato: si chiude a 3NT."
+      };
+    }
+
+    // Turno 4 dell'Apertore su 2NT: [2NT, ..., risp2]
+    if (sequenza.length === 4 && ruoloDiTurno === "apertore") {
+      const risp2 = sequenza[3];
+      if (["3NT", "4H", "4S"].includes(risp2)) {
+        return {
+          valide: ["PASS"],
+          preferita: "PASS",
+          spiegazione: `La manche (${formattaBidTesto(risp2)}) è conclusiva: l'apertore passa.`
+        };
+      }
+      if (risp2 === "3S") {
+        return sA >= 3
+          ? { valide: ["4S"], preferita: "4S", spiegazione: "Hai 3 carte di ♠: fit 5–3 trovato, rialzi a 4♠." }
+          : { valide: ["3NT"], preferita: "3NT", spiegazione: "Hai solo 2 carte di ♠: ripieghi a 3NT." };
+      }
+      if (risp2 === "3H") {
+        return hA >= 3
+          ? { valide: ["4H"], preferita: "4H", spiegazione: "Hai 3 carte di ♥: fit 5–3 trovato, rialzi a 4♥." }
+          : { valide: ["3NT"], preferita: "3NT", spiegazione: "Hai solo 2 carte di ♥: ripieghi a 3NT." };
+      }
+    }
+
+    // Turno 5 del Rispondente su 2NT: [2NT, ..., ap3]
+    if (sequenza.length === 5 && ruoloDiTurno === "rispondente") {
+      return {
+        valide: ["PASS"],
+        preferita: "PASS",
+        spiegazione: "Il contratto di manche è deciso: si dice Passo."
+      };
+    }
+  }
+
+  return { valide: ["PASS"], preferita: "PASS", spiegazione: "Dichiarazione conclusa." };
+}
+
+function renderManoHTML(mano, mostraPunti) {
+  let html = "<table class='mano'>";
+  semi.forEach(s => {
+    const carteSeme = mano.carte
+      .filter(c => c.seme === s)
+      .sort((a, b) => ordineValori.indexOf(a.c) - ordineValori.indexOf(b.c))
+      .map(c => c.c)
+      .join(" ");
+    const classeColore = (s === "♥" || s === "♦") ? "seme rosso" : "seme";
+    html += `<tr><td class="${classeColore}">${s}</td><td class="carte">${carteSeme || "—"}</td></tr>`;
+  });
+  html += "</table>";
+  if (mostraPunti) {
+    html += `<div class="punti-badge">${mano.punti} punti</div>`;
+  }
+  return html;
+}
+
+function renderAsta() {
+  const col1 = chiApre === "io" ? "Tu (Apertore)" : "Compagno";
+  const col2 = chiApre === "io" ? "Compagno" : "Tu (Rispondente)";
+
+  let html = `<table class="tabella-asta"><thead><tr><th>${col1}</th><th>${col2}</th></tr></thead><tbody>`;
+
+  for (let i = 0; i < asta.length; i += 2) {
+    const b1 = asta[i];
+    const b2 = asta[i + 1];
+    html += "<tr>";
+    html += `<td><span class="licita-pill">${formattaBid(b1.bid)}</span></td>`;
+    if (b2) {
+      html += `<td><span class="licita-pill">${formattaBid(b2.bid)}</span></td>`;
+    } else if (!astaFinita) {
+      html += `<td class="licita-turno">tocca a te…</td>`;
+    } else {
+      html += `<td></td>`;
+    }
+    html += "</tr>";
+  }
+
+  if (!astaFinita && asta.length % 2 === 0) {
+    html += `<tr><td class="licita-turno">tocca a te…</td><td></td></tr>`;
+  }
+
+  html += "</tbody></table>";
+  document.getElementById("asta").innerHTML = html;
+}
+
+function aggiornaPulsantiera() {
+  const pulsanti = document.querySelectorAll(".btn-bid");
+  if (astaFinita) {
+    pulsanti.forEach(btn => btn.disabled = true);
+    return;
+  }
+
+  // Trova l'ultima licita non-PASS
+  let idxUltima = -1;
+  for (let i = asta.length - 1; i >= 0; i--) {
+    if (asta[i].bid !== "PASS") {
+      idxUltima = ordineLicite.indexOf(asta[i].bid);
+      break;
+    }
+  }
+
+  pulsanti.forEach(btn => {
+    const bid = btn.getAttribute("data-bid");
+    if (bid === "PASS") {
+      btn.disabled = false;
+    } else {
+      btn.disabled = ordineLicite.indexOf(bid) <= idxUltima;
+    }
+  });
+}
+
+function cambiaModalita(apertura, chi) {
+  aperturaCorrente = apertura;
+  chiApre = chi;
+
+  document.querySelectorAll(".modalita button").forEach(b => b.classList.remove("attiva"));
+  document.getElementById(`btn-${chi}-${apertura}`).classList.add("attiva");
+
+  nuovaMano();
+}
+
+function scegliLicita(scelta) {
+  if (astaFinita) return;
+
+  const ruoloUtente = chiApre === "io" ? "apertore" : "rispondente";
+  const sequenza = asta.map(a => a.bid);
+  const attesa = calcolaRisposta(sequenza, ruoloUtente, manoApertore, manoRispondente);
+
+  if (!attesa.valide.includes(scelta)) {
+    mostraFeedback(false, "Licita non corretta per il sistema della Lezione 8. Riprova!");
+    return;
+  }
+
+  // Licita corretta!
+  asta.push({ chi: "io", ruolo: ruoloUtente, bid: scelta });
+
+  if (scelta === "PASS") {
+    chiudiAsta(attesa.spiegazione);
+    return;
+  }
+
+  // Turno di Compagno
+  const ruoloX = chiApre === "io" ? "rispondente" : "apertore";
+  const seqDopoUtente = asta.map(a => a.bid);
+  const rispostaX = calcolaRisposta(seqDopoUtente, ruoloX, manoApertore, manoRispondente);
+
+  asta.push({ chi: "x", ruolo: ruoloX, bid: rispostaX.preferita });
+
+  if (rispostaX.preferita === "PASS") {
+    chiudiAsta(attesa.spiegazione, `Compagno dichiara <strong>Passo</strong>.`);
+    return;
+  }
+
+  renderAsta();
+  aggiornaPulsantiera();
+  mostraFeedback(true, attesa.spiegazione, `Compagno risponde <strong>${formattaBid(rispostaX.preferita)}</strong>.`);
+}
+
+function chiudiAsta(spiegazioneUtente, notaX = "") {
+  astaFinita = true;
+  renderAsta();
+  aggiornaPulsantiera();
+
+  // Mostra anche la mano di Compagno e i punti di entrambe
+  const tuaMano = chiApre === "io" ? manoApertore : manoRispondente;
+  const manoX = chiApre === "io" ? manoRispondente : manoApertore;
+
+  document.getElementById("tua-mano").innerHTML = renderManoHTML(tuaMano, true);
+  document.getElementById("mano-x").innerHTML = renderManoHTML(manoX, true);
+  document.getElementById("box-mano-x").style.display = "block";
+
+  // Trova contratto finale
+  let contratto = "";
+  for (let i = asta.length - 1; i >= 0; i--) {
+    if (asta[i].bid !== "PASS") {
+      contratto = formattaBid(asta[i].bid);
+      break;
+    }
+  }
+
+  const gif = gifPositive[Math.floor(Math.random() * gifPositive.length)];
+  document.getElementById("risultato").innerHTML = `
+    <div class="spiegazione fine">
+      <div class="spiegazione-titolo">Dichiarazione conclusa — Contratto finale: ${contratto}</div>
+      <div>${spiegazioneUtente}</div>
+      ${notaX ? `<div style="margin-top:6px;">${notaX}</div>` : ""}
+    </div>
+    <img src="${gif}" class="feedback-img" alt="Ottimo!">
+  `;
+}
+
+function mostraFeedback(corretto, testo, extra = "") {
+  const gifArr = corretto ? gifPositive : gifNegative;
+  const gif = gifArr[Math.floor(Math.random() * gifArr.length)];
+
+  document.getElementById("risultato").innerHTML = `
+    <div class="spiegazione ${corretto ? "" : "errore"}">
+      <div class="spiegazione-titolo">${corretto ? "Corretto! 👍" : "Riprova ❌"}</div>
+      <div>${testo}</div>
+      ${extra ? `<div style="margin-top:6px;">${extra}</div>` : ""}
+    </div>
+    <img src="${gif}" class="feedback-img" alt="Feedback">
+  `;
+}
+
+function nuovaMano() {
+  const { ap, risp } = generaMani();
+  manoApertore = ap;
+  manoRispondente = risp;
+  asta = [{ chi: chiApre, ruolo: "apertore", bid: aperturaCorrente }];
+  astaFinita = false;
+
+  const tuaMano = chiApre === "io" ? manoApertore : manoRispondente;
+  document.getElementById("titolo-tua-mano").innerText =
+    chiApre === "io" ? "La tua mano (Apertore)" : "La tua mano (Rispondente)";
+  document.getElementById("titolo-mano-x").innerText =
+    chiApre === "io" ? "Compagno (Rispondente)" : "Compagno (Apertore)";
+
+  document.getElementById("tua-mano").innerHTML = renderManoHTML(tuaMano, false);
+  document.getElementById("box-mano-x").style.display = "none";
+  document.getElementById("risultato").innerHTML = "";
+
+  // Se apre l'utente, X fa subito la prima risposta su 1NT/2NT
+  if (chiApre === "io") {
+    const rispostaX = calcolaRisposta([aperturaCorrente], "rispondente", manoApertore, manoRispondente);
+    asta.push({ chi: "x", ruolo: "rispondente", bid: rispostaX.preferita });
+  }
+
+  renderAsta();
+  aggiornaPulsantiera();
+}
+
+nuovaMano();
+</script>
+</body>
+</html>
